@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"enum":["Hash","Job","Unpack"],"struct":["Archive","Build","Chunk","File","Move","Original","PatchSet","PatchedFile","Plan","Range","Source","TextFile"]};

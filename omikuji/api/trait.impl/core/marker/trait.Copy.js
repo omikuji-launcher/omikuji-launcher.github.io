@@ -1,0 +1,9 @@
+(function() {
+    const implementors = Object.fromEntries([["omikuji_module",[["impl <a class=\"trait\" href=\"https://doc.rust-lang.org/1.100.1/core/marker/trait.Copy.html\" title=\"trait core::marker::Copy\">Copy</a> for <a class=\"struct\" href=\"omikuji_module/struct.InstallSize.html\" title=\"struct omikuji_module::InstallSize\">InstallSize</a>",0],["impl <a class=\"trait\" href=\"https://doc.rust-lang.org/1.100.1/core/marker/trait.Copy.html\" title=\"trait core::marker::Copy\">Copy</a> for <a class=\"enum\" href=\"omikuji_module/http/enum.Method.html\" title=\"enum omikuji_module::http::Method\">Method</a>",0],["impl <a class=\"trait\" href=\"https://doc.rust-lang.org/1.100.1/core/marker/trait.Copy.html\" title=\"trait core::marker::Copy\">Copy</a> for <a class=\"enum\" href=\"omikuji_module/packs/enum.PackKind.html\" title=\"enum omikuji_module::packs::PackKind\">PackKind</a>",0],["impl <a class=\"trait\" href=\"https://doc.rust-lang.org/1.100.1/core/marker/trait.Copy.html\" title=\"trait core::marker::Copy\">Copy</a> for <a class=\"struct\" href=\"omikuji_module/plan/struct.Range.html\" title=\"struct omikuji_module::plan::Range\">Range</a>",0],["impl <a class=\"trait\" href=\"https://doc.rust-lang.org/1.100.1/core/marker/trait.Copy.html\" title=\"trait core::marker::Copy\">Copy</a> for <a class=\"enum\" href=\"omikuji_module/plan/enum.Unpack.html\" title=\"enum omikuji_module::plan::Unpack\">Unpack</a>",0]]]]);
+    if (window.register_implementors) {
+        window.register_implementors(implementors);
+    } else {
+        window.pending_implementors = implementors;
+    }
+})()
+//{"start":59,"fragment_lengths":[1381]}

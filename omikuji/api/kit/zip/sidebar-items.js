@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"fn":["inflate"],"struct":["Entry","Part","RemoteZip"]};

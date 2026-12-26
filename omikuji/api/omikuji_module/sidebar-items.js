@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"constant":["API_VERSION"],"enum":["Question"],"fn":["normalize_version"],"macro":[["export",1]],"mod":["files","folder","frame","guest","http","packs","plan","pulls","showcase","user_folder"],"struct":["Abilities","Call","Game","InstallSize","Update"],"trait":["GameModule"]};

@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"enum":["Method"],"fn":["form_encode","without_query"],"struct":["Request","Response"]};

@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"struct":["Banner","BannerPulls","Pull","PullsHistory","SavedPulls"]};

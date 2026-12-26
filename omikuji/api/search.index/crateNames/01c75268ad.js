@@ -1,0 +1,1 @@
+rd_("ckitnomikuji_module")

@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"fn":["list","matches","read","read_range","size"],"struct":["Check","Entry","FileRead"]};

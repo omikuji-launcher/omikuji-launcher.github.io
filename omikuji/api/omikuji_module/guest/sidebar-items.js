@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"fn":["fetch","log","random_bytes","unix_time","unix_time_ms"]};

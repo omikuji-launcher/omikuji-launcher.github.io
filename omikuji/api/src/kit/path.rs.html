@@ -1,0 +1,34 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="generator" content="rustdoc"><meta name="description" content="Source of the Rust file `kit/src/path.rs`."><title>path.rs - source</title><script>if(window.location.protocol!=="file:")document.head.insertAdjacentHTML("beforeend","SourceSerif4-Regular-6b053e98.ttf.woff2,FiraSans-Italic-81dc35de.woff2,FiraSans-Regular-0fe48ade.woff2,FiraSans-MediumItalic-ccf7e434.woff2,FiraSans-Medium-e1aa3f0a.woff2,SourceCodePro-Regular-8badfe75.ttf.woff2,SourceCodePro-Semibold-aa29a496.ttf.woff2".split(",").map(f=>`<link rel="preload" as="font" type="font/woff2"href="../../static.files/${f}">`).join(""))</script><link rel="stylesheet" href="../../static.files/normalize-9960930a.css"><link rel="stylesheet" href="../../static.files/rustdoc-203241e4.css"><meta name="rustdoc-vars" data-root-path="../../" data-static-root-path="../../static.files/" data-current-crate="kit" data-themes="" data-resource-suffix="" data-rustdoc-version="1.100.1 (20ddd0171 2026-11-25)" data-channel="1.100.1" data-search-js="search-b167f383.js" data-stringdex-js="stringdex-b5109af9.js" data-settings-js="settings-170eb4bf.js" ><script src="../../static.files/storage-41dd4d93.js"></script><script defer src="../../static.files/src-script-813739b1.js"></script><script defer src="../../src-files.js"></script><script defer src="../../static.files/main-1814ead3.js"></script><noscript><link rel="stylesheet" href="../../static.files/noscript-9f56287d.css"></noscript><link rel="alternate icon" type="image/png" href="../../static.files/favicon-32x32-eab170b8.png"><link rel="icon" type="image/svg+xml" href="../../static.files/favicon-044be391.svg"></head><body class="rustdoc src"><a class="skip-main-content" href="#main-content">Skip to main content</a><!--[if lte IE 11]><div class="warning">This old browser is unsupported and will most likely display funky things.</div><![endif]--><nav class="sidebar"><div class="src-sidebar-title"><h2>Files</h2></div></nav><div class="sidebar-resizer" title="Drag to resize sidebar"></div><main><section id="main-content" class="content" tabindex="-1"><div class="main-heading"><h1><div class="sub-heading">kit/</div>path.rs</h1><rustdoc-toolbar></rustdoc-toolbar></div><div class="example-wrap digits-2"><pre class="rust"><code><a href=#1 id=1 data-nosnippet>1</a><span class="doccomment">/// Joins paths or url parts with single `/` between them.
+<a href=#2 id=2 data-nosnippet>2</a>/// Slashes at the edges of each part and empty parts are dropped.
+<a href=#3 id=3 data-nosnippet>3</a>///
+<a href=#4 id=4 data-nosnippet>4</a>/// ```ignore
+<a href=#5 id=5 data-nosnippet>5</a>/// assert_eq!(kit::path::join(&amp;["https://cdn.example/", "/a/b", ""]), "https://cdn.example/a/b");
+<a href=#6 id=6 data-nosnippet>6</a>/// ```
+<a href=#7 id=7 data-nosnippet>7</a></span><span class="kw">pub fn </span>join(parts: <span class="kw-2">&amp;</span>[<span class="kw-2">&amp;</span>str]) -&gt; String {
+<a href=#8 id=8 data-nosnippet>8</a>    parts
+<a href=#9 id=9 data-nosnippet>9</a>        .iter()
+<a href=#10 id=10 data-nosnippet>10</a>        .map(|part| part.trim_matches(<span class="string">'/'</span>))
+<a href=#11 id=11 data-nosnippet>11</a>        .filter(|part| !part.is_empty())
+<a href=#12 id=12 data-nosnippet>12</a>        .collect::&lt;Vec&lt;<span class="kw">_</span>&gt;&gt;()
+<a href=#13 id=13 data-nosnippet>13</a>        .join(<span class="string">"/"</span>)
+<a href=#14 id=14 data-nosnippet>14</a>}
+<a href=#15 id=15 data-nosnippet>15</a>
+<a href=#16 id=16 data-nosnippet>16</a><span class="doccomment">/// The Windows path of a file inside `game_dir`.
+<a href=#17 id=17 data-nosnippet>17</a></span><span class="kw">pub fn </span>windows(game_dir: <span class="kw-2">&amp;</span>str, path: <span class="kw-2">&amp;</span>str) -&gt; String {
+<a href=#18 id=18 data-nosnippet>18</a>    <span class="macro">format!</span>(<span class="string">"{game_dir}\\{}"</span>, path.replace(<span class="string">'/'</span>, <span class="string">"\\"</span>))
+<a href=#19 id=19 data-nosnippet>19</a>}
+<a href=#20 id=20 data-nosnippet>20</a>
+<a href=#21 id=21 data-nosnippet>21</a><span class="doccomment">/// Percent-encodes a path for use in a url and keeps its `/`.
+<a href=#22 id=22 data-nosnippet>22</a></span><span class="kw">pub fn </span>url_encode(path: <span class="kw-2">&amp;</span>str) -&gt; String {
+<a href=#23 id=23 data-nosnippet>23</a>    <span class="kw">let </span><span class="kw-2">mut </span>encoded = String::with_capacity(path.len());
+<a href=#24 id=24 data-nosnippet>24</a>    <span class="kw">for </span>byte <span class="kw">in </span>path.bytes() {
+<a href=#25 id=25 data-nosnippet>25</a>        <span class="kw">match </span>byte {
+<a href=#26 id=26 data-nosnippet>26</a>            <span class="string">b'A'</span>..=<span class="string">b'Z' </span>| <span class="string">b'a'</span>..=<span class="string">b'z' </span>| <span class="string">b'0'</span>..=<span class="string">b'9' </span>| <span class="string">b'-' </span>| <span class="string">b'_' </span>| <span class="string">b'.' </span>| <span class="string">b'~' </span>| <span class="string">b'/' </span>=&gt; {
+<a href=#27 id=27 data-nosnippet>27</a>                encoded.push(byte.into());
+<a href=#28 id=28 data-nosnippet>28</a>            }
+<a href=#29 id=29 data-nosnippet>29</a>            <span class="kw">_ </span>=&gt; encoded.push_str(<span class="kw-2">&amp;</span><span class="macro">format!</span>(<span class="string">"%{byte:02X}"</span>)),
+<a href=#30 id=30 data-nosnippet>30</a>        }
+<a href=#31 id=31 data-nosnippet>31</a>    }
+<a href=#32 id=32 data-nosnippet>32</a>    encoded
+<a href=#33 id=33 data-nosnippet>33</a>}
+</code></pre></div></section></main></body></html>

@@ -1,0 +1,1555 @@
+<!DOCTYPE HTML>
+<html lang="en" class="ayu sidebar-visible" dir="ltr">
+    <head>
+        <!-- Book generated using mdBook -->
+        <meta charset="UTF-8">
+        <title>Omikuji</title>
+        <meta name="robots" content="noindex">
+
+
+        <!-- Custom HTML head -->
+
+        <meta name="description" content="A universal, native game launcher for Linux.">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta name="theme-color" content="#ffffff">
+
+        <link rel="icon" href="favicon-de23e50b.svg">
+        <link rel="shortcut icon" href="favicon-8114d1fc.png">
+        <link rel="stylesheet" href="css/variables-8adf115d.css">
+        <link rel="stylesheet" href="css/general-e96d0476.css">
+        <link rel="stylesheet" href="css/chrome-d279d366.css">
+        <link rel="stylesheet" href="css/print-9e4910d8.css" media="print">
+
+        <!-- Fonts -->
+        <link rel="stylesheet" href="fonts/fonts-9644e21d.css">
+
+        <!-- Highlight.js Stylesheets -->
+        <link rel="stylesheet" id="mdbook-highlight-css" href="highlight-493f70e1.css">
+        <link rel="stylesheet" id="mdbook-tomorrow-night-css" href="tomorrow-night-4c0ae647.css">
+        <link rel="stylesheet" id="mdbook-ayu-highlight-css" href="ayu-highlight-3fdfc3ac.css">
+
+        <!-- Custom theme stylesheets -->
+        <link rel="stylesheet" href="custom-ac7bf2db.css">
+
+
+        <!-- Provide site root and default themes to javascript -->
+        <script>
+            const path_to_root = "";
+            const default_light_theme = "ayu";
+            const default_dark_theme = "ayu";
+            window.path_to_searchindex_js = "searchindex-c5e6bf11.js";
+        </script>
+        <!-- Start loading toc.js asap -->
+        <script src="toc-f74de952.js"></script>
+    </head>
+    <body>
+    <div id="mdbook-help-container">
+        <div id="mdbook-help-popup">
+            <h2 class="mdbook-help-title">Keyboard shortcuts</h2>
+            <div>
+                <p>Press <kbd>←</kbd> or <kbd>→</kbd> to navigate between chapters</p>
+                <p>Press <kbd>S</kbd> or <kbd>/</kbd> to search in the book</p>
+                <p>Press <kbd>?</kbd> to show this help</p>
+                <p>Press <kbd>Esc</kbd> to hide this help</p>
+            </div>
+        </div>
+    </div>
+    <div id="mdbook-body-container">
+        <!-- Work around some values being stored in localStorage wrapped in quotes -->
+        <script>
+            try {
+                let theme = localStorage.getItem('mdbook-theme');
+                let sidebar = localStorage.getItem('mdbook-sidebar');
+
+                if (theme.startsWith('"') && theme.endsWith('"')) {
+                    localStorage.setItem('mdbook-theme', theme.slice(1, theme.length - 1));
+                }
+
+                if (sidebar.startsWith('"') && sidebar.endsWith('"')) {
+                    localStorage.setItem('mdbook-sidebar', sidebar.slice(1, sidebar.length - 1));
+                }
+            } catch (e) { }
+        </script>
+
+        <!-- Set the theme before any content is loaded, prevents flash -->
+        <script>
+            const default_theme = window.matchMedia("(prefers-color-scheme: dark)").matches ? default_dark_theme : default_light_theme;
+            let theme;
+            try { theme = localStorage.getItem('mdbook-theme'); } catch(e) { }
+            if (theme === null || theme === undefined) { theme = default_theme; }
+            const html = document.documentElement;
+            html.classList.remove('ayu')
+            html.classList.add(theme);
+            html.classList.add("js");
+        </script>
+
+        <input type="checkbox" id="mdbook-sidebar-toggle-anchor" class="hidden">
+
+        <!-- Hide / unhide sidebar before it is displayed -->
+        <script>
+            let sidebar = null;
+            const sidebar_toggle = document.getElementById("mdbook-sidebar-toggle-anchor");
+            if (document.body.clientWidth >= 1080) {
+                try { sidebar = localStorage.getItem('mdbook-sidebar'); } catch(e) { }
+                sidebar = sidebar || 'visible';
+            } else {
+                sidebar = 'hidden';
+                sidebar_toggle.checked = false;
+            }
+            if (sidebar === 'visible') {
+                sidebar_toggle.checked = true;
+            } else {
+                html.classList.remove('sidebar-visible');
+            }
+        </script>
+
+        <nav id="mdbook-sidebar" class="sidebar" aria-label="Table of contents">
+            <!-- populated by js -->
+            <mdbook-sidebar-scrollbox class="sidebar-scrollbox"></mdbook-sidebar-scrollbox>
+            <noscript>
+                <iframe class="sidebar-iframe-outer" src="toc.html"></iframe>
+            </noscript>
+            <div id="mdbook-sidebar-resize-handle" class="sidebar-resize-handle">
+                <div class="sidebar-resize-indicator"></div>
+            </div>
+        </nav>
+
+        <div id="mdbook-page-wrapper" class="page-wrapper">
+
+            <div class="page">
+                <div id="mdbook-menu-bar-hover-placeholder"></div>
+                <div id="mdbook-menu-bar" class="menu-bar sticky">
+                    <div class="left-buttons">
+                        <label id="mdbook-sidebar-toggle" class="icon-button" for="mdbook-sidebar-toggle-anchor" title="Toggle Table of Contents" aria-label="Toggle Table of Contents" aria-controls="mdbook-sidebar">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M0 96C0 78.3 14.3 64 32 64H416c17.7 0 32 14.3 32 32s-14.3 32-32 32H32C14.3 128 0 113.7 0 96zM0 256c0-17.7 14.3-32 32-32H416c17.7 0 32 14.3 32 32s-14.3 32-32 32H32c-17.7 0-32-14.3-32-32zM448 416c0 17.7-14.3 32-32 32H32c-17.7 0-32-14.3-32-32s14.3-32 32-32H416c17.7 0 32 14.3 32 32z"/></svg></span>
+                        </label>
+                        <button id="mdbook-theme-toggle" class="icon-button" type="button" title="Change theme" aria-label="Change theme" aria-haspopup="true" aria-expanded="false" aria-controls="mdbook-theme-list">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M371.3 367.1c27.3-3.9 51.9-19.4 67.2-42.9L600.2 74.1c12.6-19.5 9.4-45.3-7.6-61.2S549.7-4.4 531.1 9.6L294.4 187.2c-24 18-38.2 46.1-38.4 76.1L371.3 367.1zm-19.6 25.4l-116-104.4C175.9 290.3 128 339.6 128 400c0 3.9 .2 7.8 .6 11.6c1.8 17.5-10.2 36.4-27.8 36.4H96c-17.7 0-32 14.3-32 32s14.3 32 32 32H240c61.9 0 112-50.1 112-112c0-2.5-.1-5-.2-7.5z"/></svg></span>
+                        </button>
+                        <ul id="mdbook-theme-list" class="theme-popup" aria-label="Themes" role="menu">
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-default_theme">Auto</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-light">Light</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-rust">Rust</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-coal">Coal</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-navy">Navy</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-ayu">Ayu</button></li>
+                        </ul>
+                        <button id="mdbook-search-toggle" class="icon-button" type="button" title="Search (`/`)" aria-label="Toggle Searchbar" aria-expanded="false" aria-keyshortcuts="/ s" aria-controls="mdbook-searchbar">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M416 208c0 45.9-14.9 88.3-40 122.7L502.6 457.4c12.5 12.5 12.5 32.8 0 45.3s-32.8 12.5-45.3 0L330.7 376c-34.4 25.2-76.8 40-122.7 40C93.1 416 0 322.9 0 208S93.1 0 208 0S416 93.1 416 208zM208 352c79.5 0 144-64.5 144-144s-64.5-144-144-144S64 128.5 64 208s64.5 144 144 144z"/></svg></span>
+                        </button>
+                    </div>
+
+                    <h1 class="menu-title">Omikuji</h1>
+
+                    <div class="right-buttons">
+                        <a href="print.html" title="Print this book" aria-label="Print this book">
+                            <span class=fa-svg id="print-button"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M128 0C92.7 0 64 28.7 64 64v96h64V64H354.7L384 93.3V160h64V93.3c0-17-6.7-33.3-18.7-45.3L400 18.7C388 6.7 371.7 0 354.7 0H128zM384 352v32 64H128V384 368 352H384zm64 32h32c17.7 0 32-14.3 32-32V256c0-35.3-28.7-64-64-64H64c-35.3 0-64 28.7-64 64v96c0 17.7 14.3 32 32 32H64v64c0 35.3 28.7 64 64 64H384c35.3 0 64-28.7 64-64V384zm-16-88c-13.3 0-24-10.7-24-24s10.7-24 24-24s24 10.7 24 24s-10.7 24-24 24z"/></svg></span>
+                        </a>
+                        <a href="https://github.com/omikuji-launcher/omikuji" title="Git repository" aria-label="Git repository">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 496 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M165.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6zm-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3zm44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9zM244.8 8C106.1 8 0 113.3 0 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C428.2 457.8 496 362.9 496 252 496 113.3 383.5 8 244.8 8zM97.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1zm-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7zm32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1zm-11.4-14.7c-1.6 1-1.6 3.6 0 5.9 1.6 2.3 4.3 3.3 5.6 2.3 1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2z"/></svg></span>
+                        </a>
+
+                    </div>
+                </div>
+
+                <div id="mdbook-search-wrapper" class="hidden">
+                    <form id="mdbook-searchbar-outer" class="searchbar-outer">
+                        <div class="search-wrapper">
+                            <input type="search" id="mdbook-searchbar" name="searchbar" placeholder="Search this book ..." aria-controls="mdbook-searchresults-outer" aria-describedby="searchresults-header">
+                            <div class="spinner-wrapper">
+                                <span class=fa-svg id="fa-spin"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M304 48c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zm0 416c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zM48 304c26.5 0 48-21.5 48-48s-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48zm464-48c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zM142.9 437c18.7-18.7 18.7-49.1 0-67.9s-49.1-18.7-67.9 0s-18.7 49.1 0 67.9s49.1 18.7 67.9 0zm0-294.2c18.7-18.7 18.7-49.1 0-67.9S93.7 56.2 75 75s-18.7 49.1 0 67.9s49.1 18.7 67.9 0zM369.1 437c18.7 18.7 49.1 18.7 67.9 0s18.7-49.1 0-67.9s-49.1-18.7-67.9 0s-18.7 49.1 0 67.9z"/></svg></span>
+                            </div>
+                        </div>
+                    </form>
+                    <div id="mdbook-searchresults-outer" class="searchresults-outer hidden">
+                        <div id="mdbook-searchresults-header" class="searchresults-header"></div>
+                        <ul id="mdbook-searchresults">
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Apply ARIA attributes after the sidebar and the sidebar toggle button are added to the DOM -->
+                <script>
+                    document.getElementById('mdbook-sidebar-toggle').setAttribute('aria-expanded', sidebar === 'visible');
+                    document.getElementById('mdbook-sidebar').setAttribute('aria-hidden', sidebar !== 'visible');
+                    Array.from(document.querySelectorAll('#mdbook-sidebar a')).forEach(function(link) {
+                        link.setAttribute('tabIndex', sidebar === 'visible' ? 0 : -1);
+                    });
+                </script>
+
+                <div id="mdbook-content" class="content">
+                    <main>
+                        <h1 id="omikuji"><a href="#omikuji" class="header">Omikuji</a></h1>
+<div align="left">
+    <img src="chisa-wuwa-wuwa.gif" alt="chisa!" width="28" />
+    <a>
+        <b>Omikuji documentation</b>
+    </a>
+</div>
+
+<p>User guide built on <code>0.27.0</code>, dev guide built on <code>0.24.0</code>.</p>
+<p>- If you need an installation guide, start here: <a href="#installation">User Guide</a>.</p>
+<p>- If you need an usage guide or more infos on about how the app works or check the Q&amp;A, start here: <a href="#guide">User Guide</a>.</p>
+<p>- If you want to contribute: <a href="#overview">Developer</a>.</p>
+<p>- If you’re sane: <a href="https://github.com/lutris/lutris">github.com/lutris/lutris</a>.</p>
+<div style="break-before: page; page-break-before: always;"></div>
+<h1 id="installation"><a class="header" href="#installation">Installation</a></h1>
+<p>This is how you install omikuji. Pick whatever fits your setup, cutie pie~</p>
+<h2 id="arch-aur"><a class="header" href="#arch-aur">Arch (AUR)</a></h2>
+<pre><code class="language-sh">yay -S omikuji-bin   # prebuilt
+yay -S omikuji-git   # builds from latest source
+</code></pre>
+<h2 id="fedora-copr"><a class="header" href="#fedora-copr">Fedora (COPR)</a></h2>
+<pre><code class="language-sh">sudo dnf copr enable reakjra/omikuji
+sudo dnf install omikuji
+</code></pre>
+<p>Fedora 43 and 44. Or grab the <code>.rpm</code> from the <a href="https://github.com/omikuji-launcher/omikuji/releases">releases page</a>.</p>
+<h2 id="flatpak"><a class="header" href="#flatpak">Flatpak</a></h2>
+<p>Not on Flathub yet. There is a signed repository instead:</p>
+<pre><code class="language-sh">flatpak remote-add --if-not-exists flathub https://flathub.org/repo/flathub.flatpakrepo
+flatpak remote-add --if-not-exists omikuji https://omikuji-launcher.github.io/omikuji/flatpak/index.flatpakrepo
+flatpak install omikuji io.github.reakjra.omikuji
+</code></pre>
+<p>Flathub is required as well: omikuji builds on the KDE and Wine runtimes, which are hosted there.</p>
+<p>A single <code>.flatpak</code> bundle is also attached to every <a href="https://github.com/omikuji-launcher/omikuji/releases">release</a>.</p>
+<pre><code class="language-sh">flatpak install omikuji.flatpak
+</code></pre>
+<h2 id="nix"><a class="header" href="#nix">Nix</a></h2>
+<blockquote>
+<p>For flake issues, mention @claymorwan when opening a issue.</p>
+</blockquote>
+<p>On NixOS with flakes, add the input:</p>
+<pre><code class="language-nix"># flake.nix
+inputs.omikuji = {
+    url = "github:omikuji-launcher/omikuji";
+    inputs.nixpkgs.follows = "nixpkgs";
+};
+</code></pre>
+<p>Then install via the Home Manager module (recommended) or as a package:</p>
+<pre><code class="language-nix"># home-manager module
+programs.omikuji.enable = true;
+
+# or as a package (NixOS or home-manager)
+environment.systemPackages = [
+    inputs.omikuji.packages.${pkgs.stdenv.hostPlatform.system}.default
+];
+</code></pre>
+<p>To skip compiling, add the Cachix cache:</p>
+<pre><code class="language-nix">nix.settings = {
+    substituters = [ "https://omikuji.cachix.org" ];
+    trusted-substituters = [ "https://omikuji.cachix.org" ];
+    trusted-public-keys = [ "omikuji.cachix.org-1:dS6sbpMxarHWIIk3y0R7KXz3eVHUg1lo/y3gMbv4JhM=" ];
+};
+</code></pre>
+<p>Or run it without installing:</p>
+<pre><code class="language-sh">nix run github:omikuji-launcher/omikuji
+</code></pre>
+<h2 id="from-source"><a class="header" href="#from-source">From source</a></h2>
+<p>Needs Rust (2024 edition), Qt 6.7+, <code>pkgconf</code>, and <code>cmake</code>.</p>
+<pre><code class="language-sh">git clone https://github.com/omikuji-launcher/omikuji.git
+cd omikuji
+cargo build --release
+./target/release/omikuji
+</code></pre>
+<div style="break-before: page; page-break-before: always;"></div>
+<h1 id="guide"><a class="header" href="#guide">Guide</a></h1>
+<!-- HIERARCHY
+  ##   a zone or area of the app        (Library, Game settings, Store, Settings)
+  ###  one control, button or field       (the thing being documented)
+       screenshot goes right under the ### line
+       description goes under the screenshot, 1-3 sentences
+  Screenshots live in docs/site/src/user/ss/ and are numbered. Next free number: 11.
+-->
+<h2 id="first-steps"><a class="header" href="#first-steps">First Steps</a></h2>
+<h3 id="welcome-page"><a class="header" href="#welcome-page">Welcome Page</a></h3>
+<p><label class="checkbox-label"><input class="checkbox-img" type="checkbox"><img src="user/ss/welcome_page.png" alt="welcome page"><span class="img-wrapper"><img src="user/ss/welcome_page.png" alt="welcome page"></span></label></p>
+<p>This is the welcome page where you can get started with omikuji. Yes it’s very tiny. From here you can click the ‘install runner’ button to install a runner from the default list.</p>
+<p><code>Interface</code> picks how omikuji looks: <code>Desktop</code>, <code>Showcase</code> or <code>Console</code>. It applies once the page closes and can be changed later from <code>Settings -&gt; Interface</code>. If the app tour is on, it runs in the desktop interface first. All three are explained in <a href="#interfaces">Interfaces</a>.</p>
+<p>If your system lacks umu, as you can see, you can choose to let it install by keeping the toggle on. It’ll install a built-in umu-run. If it happens that you have umu-run already installed system-wide, it’ll hide the option.</p>
+<h3 id="welcomes-component-installer"><a class="header" href="#welcomes-component-installer">Welcome’s Component Installer</a></h3>
+<p><label class="checkbox-label"><input class="checkbox-img" type="checkbox"><img src="user/ss/welcome_component_installer.png" alt="component installer"><span class="img-wrapper"><img src="user/ss/welcome_component_installer.png" alt="component installer"></span></label></p>
+<p>This is the welcome component installer where you can install a runner from the default list by clicking install (optionally you can choose which version of each release with the filter, if more than one option is available (_v3, x86_64, etc.)).</p>
+<p>The ‘Latest’ option will install the latest release and it’ll update automatically the next time you start omikuji, if a new release is available.</p>
+<h3 id="logging-into-epic-games--gog--amazon-games"><a class="header" href="#logging-into-epic-games--gog--amazon-games">Logging into Epic Games / GOG / Amazon Games</a></h3>
+<p>First, select one of the three stores in the left navbar.</p>
+<p><label class="checkbox-label"><input class="checkbox-img" type="checkbox"><img src="user/ss/login_epic.png" alt="login_epic"><span class="img-wrapper"><img src="user/ss/login_epic.png" alt="login_epic"></span></label></p>
+<p>Then, click the ‘Open Login Page’ text. It’ll redirect you to the Epic Games, GOG or Amazon Games login page. From there, login with your account, it’ll open one of the three pages (Epic Games, GOG and Amazon Games respectively).</p>
+<p>For Epic Games, you need to copy the authorizationCode key.
+<label class="checkbox-label"><input class="checkbox-img" type="checkbox"><img src="user/ss/login_epic_redirect.png" alt="login_epic_redirect"><span class="img-wrapper"><img src="user/ss/login_epic_redirect.png" alt="login_epic_redirect"></span></label></p>
+<p>For GOG, you need to copy the authorization code from the link itself after the <code>code=</code> text (mind it’s very long. make sure to copy it all).
+<label class="checkbox-label"><input class="checkbox-img" type="checkbox"><img src="user/ss/login_gog_redirect.png" alt="login_gog_redirect"><span class="img-wrapper"><img src="user/ss/login_gog_redirect.png" alt="login_gog_redirect"></span></label></p>
+<p>For Amazon Games, the login lands you on a normal Amazon page. Copy the full link from the address bar and paste that, omikuji pulls the code out of it. Copying just the <code>openid.oa2.authorization_code=</code> value works too.</p>
+<p>Paste the code into the input field and click ‘Login’.</p>
+<h3 id="addinginstalling-a-game"><a class="header" href="#addinginstalling-a-game">Adding/Installing a Game</a></h3>
+<p>Omikuji has a bunch of ways to install games.</p>
+<h4 id="stores"><a class="header" href="#stores">Stores</a></h4>
+<p><label class="checkbox-label"><input class="checkbox-img" type="checkbox"><img src="user/ss/stores_view.png" alt="stores"><span class="img-wrapper"><img src="user/ss/stores_view.png" alt="stores"></span></label></p>
+<h4 id="steam"><a class="header" href="#steam">Steam</a></h4>
+<p><label class="checkbox-label"><input class="checkbox-img" type="checkbox"><img src="user/ss/steam_page.png" alt="steam"><span class="img-wrapper"><img src="user/ss/steam_page.png" alt="steam"></span></label></p>
+<p>Steam doesn’t install anything from the launcher, you need to install games from Steam itself. However, you can import them in your library by just clicking the <code>+</code> button on the bottom left of the card. Importing Steam games gives them the <code>steam</code> runner type, that means it delegates the game launching to the Steam client.</p>
+<h4 id="epic-games--gog--amazon-games"><a class="header" href="#epic-games--gog--amazon-games">Epic Games / GOG / Amazon Games</a></h4>
+<p><label class="checkbox-label"><input class="checkbox-img" type="checkbox"><img src="user/ss/epic_page.png" alt="epic"><span class="img-wrapper"><img src="user/ss/epic_page.png" alt="epic"></span></label></p>
+<p>Omikuji uses <code>Legendary</code> to manage your Epic Games library, <code>gogdl</code> for GOG and <code>nile</code> for Amazon Games. You can scroll the page to see all the games you can install. By clicking the <code>+</code>, it opens an install dialog.</p>
+<p><label class="checkbox-label"><input class="checkbox-img" type="checkbox"><img src="user/ss/epic_install.png" alt="epic_install"><span class="img-wrapper"><img src="user/ss/epic_install.png" alt="epic_install"></span></label></p>
+<p>The <code>Installation path</code> field is where the game will be installed.</p>
+<p>The <code>Prefix path</code> field is the prefix you want the game to use when installed and added to the library.</p>
+<p><code>Runner</code> dropdown is where you can select the runner to use for the game. (Along with the prefix path, these two will just seed the game settings after the download is finished and the entry in library gets created, you can of course change them later in the game settings)</p>
+<p><code>DLC</code> checkboxes are where you can select the DLCs to install with the game. You can select multiple DLCs at once or select none at all. You can also install DLCs separately after the game is installed, just re-open the game’s store card and checks the DLCs you want and press the <code>Install DLC</code> button.</p>
+<p>All this applies to GOG installations too, they’re the same.</p>
+<p>Amazon Games works the same way minus the <code>DLC</code> checkboxes, Amazon ships DLC as part of the base game so there’s nothing to pick.</p>
+<p>One thing specific to Amazon Games: <code>nile</code> can’t resume a partially downloaded file. Pausing a download throws away whatever file it was writing at the time, which on a game built around one large archive can be several GB. Finished files are kept and get skipped when you resume. The downloads page shows this on the download item, and pausing an Amazon download asks for confirmation with the amount at risk.</p>
+<h4 id="gacha"><a class="header" href="#gacha">Gacha</a></h4>
+<p><label class="checkbox-label"><input class="checkbox-img" type="checkbox"><img src="user/ss/gacha_install.png" alt="gacha"><span class="img-wrapper"><img src="user/ss/gacha_install.png" alt="gacha"></span></label></p>
+<p>Gacha games are similar to Epic Games / GOG installations. However, some of them come with packs to pick: HoYo games have <code>Voice Packs</code> (check as many as you want, the first one is preselected), and Wuthering Waves has <code>Texture Packs</code> (<code>SD</code>, <code>HD</code> or <code>UHD</code>, pick one, <code>HD</code> is preselected). The install size shown includes the packs you picked. Packs can also be added or removed later from the game’s <code>Gacha</code> settings tab. Also, if the game supports, you’re able to change the version (Global, CN, JP, etc.)</p>
+<p>Some gacha may come with additional things like, for example, Genshin Impact has a toggle to install the <code>Fps Unlocker</code>. If checked, it will install the latter alongside the game and will apply, in the game’s settings, the <code>Companion</code> field filled with the path to the unlocker executable. Other toggles only add launch arguments or environment variables, like <code>DirectX 12</code> for Zenless Zone Zero, and can be changed later from the game’s <code>Gacha</code> settings tab. Some toggles, like the HoYo <code>Timeout fix</code>, only show up there and not in the install dialog.</p>
+<p>Or additionally, some gacha may have a ‘suggested’ runner, which, if selected, will be installed on the spot and applied to that game (for example, hsr, that needs a specific <code>Dawn Winery</code> Proton to run). You still are able to select any other runner from the list and ignore the suggested one.</p>
+<p>Also some gacha games may have a ‘temp path’ separated from the game’s install path. The temp path is used for storing temporary files during the game’s installation or update process. You can point the two in two different locations entirely.</p>
+<p><label class="checkbox-label"><input class="checkbox-img" type="checkbox"><img src="user/ss/hsr_install.png" alt="hsr_install"><span class="img-wrapper"><img src="user/ss/hsr_install.png" alt="hsr_install"></span></label></p>
+<h4 id="manually"><a class="header" href="#manually">Manually</a></h4>
+<p>Games that don’t come from a store get added by hand with the <code>+</code> button in the top right (and then <code>Add Game</code> in the small popup), which opens the <code>New Game</code> dialog.</p>
+<p><label class="checkbox-label"><input class="checkbox-img" type="checkbox"><img src="user/ss/add_game.png" alt="add_game"><span class="img-wrapper"><img src="user/ss/add_game.png" alt="add_game"></span></label></p>
+<p>In the <code>Game Info</code> tab, a <code>Name</code> is the only thing actually required, everything else can be filled later. The <code>Runner</code> dropdown is the important one:</p>
+<p>- <code>Wine</code> for Windows games (<code>.exe</code>)</p>
+<p>- <code>Native</code> for Linux ones (binaries or <code>.AppImage</code>)</p>
+<p>- <code>Steam</code> to delegate the launch to the Steam client (requires the game to be installed in Steam)</p>
+<p>- <code>Flatpak</code> for flatpak apps.</p>
+<p><label class="checkbox-label"><input class="checkbox-img" type="checkbox"><img src="user/ss/runner_short.png" alt="runner_short"><span class="img-wrapper"><img src="user/ss/runner_short.png" alt="runner_short"></span></label></p>
+<p>In the <code>Runner</code> tab you’ll want the <code>Path</code> to the executable (for <code>Steam</code> and <code>Flatpak</code> you get an <code>Application ID</code> field instead), a <code>Version</code> (the wine or proton build it runs on, install one from Settings &gt; Components if the list is empty or just drop one manually in the runners dir) and optionally a <code>Prefix</code>. Leave the prefix empty and omikuji creates a fresh one for that game.</p>
+<p><code>Create</code> adds it to the library, <code>Create &amp; Play</code> adds it and launches it right away.</p>
+<p>This is the short version. A good amount of fields in both tabs, plus the translation layers, environment variables and everything else, is covered in <a href="#game-settings">Game Settings</a> below.</p>
+<h4 id="import"><a class="header" href="#import">Import</a></h4>
+<p>If you want to add an Epic Games, GOG, Amazon Games or Gacha game, you should NOT add them manually! Instead, go to the store the game is from and click the game card’s <code>+</code> to open the dialog of the game you want to import.</p>
+<h5 id="epic-games-gog--amazon-games"><a class="header" href="#epic-games-gog--amazon-games">Epic Games, GOG &amp; Amazon Games</a></h5>
+<p><label class="checkbox-label"><input class="checkbox-img" type="checkbox"><img src="user/ss/epic_import.png" alt="epic_import"><span class="img-wrapper"><img src="user/ss/epic_import.png" alt="epic_import"></span></label></p>
+<p>For all three, there are two situations:</p>
+<p>- The game is installed AND there’s an entry in <code>Legendary</code>/<code>gogdl</code>/<code>nile</code> <code>.json</code> files. This will lock the <code>path</code> since it already knows where the game to import is. Pressing <code>import</code> will add the game to the library with that path.</p>
+<p>- The game is installed but there’s no entry in <code>Legendary</code>/<code>gogdl</code>/<code>nile</code> <code>.json</code> files. This will let you choose the <code>path</code> manually, since we want to import, you have to specify the path where the game is currently installed. Pressing <code>import</code> will add the game to the library with that path.</p>
+<p>For <strong>Repairs</strong>, the game has to be installed and in the library. You’ll find the game in the store, open the install dialog, it should resolve the installed path automatically (since it needs to be registered in the <code>Legendary</code>/<code>gogdl</code>/<code>nile</code> <code>.json</code> files). Hit <code>repair</code> and it’ll check every file and re-download the ones that don’t match. Careful! Repairing a <code>GOG</code> game that you imported instead of installing through Omikuji will re-download the whole game. Repairing an outdated <code>nile</code> game will also update it.</p>
+<h5 id="gacha-1"><a class="header" href="#gacha-1">Gacha</a></h5>
+<p><label class="checkbox-label"><input class="checkbox-img" type="checkbox"><img src="user/ss/gacha_import.png" alt="gacha_import"><span class="img-wrapper"><img src="user/ss/gacha_import.png" alt="gacha_import"></span></label></p>
+<p>For Gacha games the pattern is the same, with the difference that you’ll always have to specify the <code>path</code> manually. Also, as the note chip says when it successfully finds the game in the path specified, make sure to select the proper version of the game (e.g. Global, CN, etc.) so the game will be registered properly. This is important for gacha updates.</p>
+<p>Also, for most games it’ll detect the installed game version automatically.</p>
+<p>For games with packs, the packs already on disk are detected: voice packs found on disk are locked in the list, and an installed texture pack is preselected. Picking packs that aren’t on disk queues them for download right after the import.</p>
+<p>Regarding repairs, most gacha games support them but some may not.</p>
+<h3 id="downloads"><a class="header" href="#downloads">Downloads</a></h3>
+<p>You can check your own downloads in the <code>Downloads</code> tab in the left navbar.</p>
+<p><label class="checkbox-label"><input class="checkbox-img" type="checkbox"><img src="user/ss/downloads.png" alt="downloads"><span class="img-wrapper"><img src="user/ss/downloads.png" alt="downloads"></span></label></p>
+<p>When starting a download from any store, if nothing is already in progress, the download will start automatically. If there is already a download in progress, the download will be queued and will start once the current download is finished or paused.</p>
+<p>From the page you can see the net speed, the disk usage, and the progress of the download.</p>
+<h2 id="game-settings"><a class="header" href="#game-settings">Game Settings</a></h2>
+<p>Per-game settings open from the library: right-click a game and click <code>Configure</code>, or use the gear button on the bottom floating bar. Changes are staged until you hit Save or Save &amp; Play.</p>
+<p>The <code>Game Info</code> tab has a <code>Playtime</code> field to edit the game’s playtime by hand. It’s locked for Steam games when a Steam Web API key is set, since the playtime comes from Steam. For Epic and GOG games, the playtime is synced with your accounts. Omikuji sends your play sessions when the game closes and gets the hours from your accounts when it starts or right after you install the game. You can turn this off in <code>Settings -&gt; App -&gt; Playtime</code>.</p>
+<h3 id="runner-type"><a class="header" href="#runner-type">Runner type</a></h3>
+<p>On the Game Info tab, the runner type decides how the game launches:</p>
+<p><label class="checkbox-label"><input class="checkbox-img" type="checkbox"><img src="user/ss/1.png" alt="runner"><span class="img-wrapper"><img src="user/ss/1.png" alt="runner"></span></label></p>
+<p>- <strong>Wine</strong>: run a Windows game through wine or proton. The default for most things.</p>
+<p>- <strong>Steam</strong>: hand off to Steam, for imported Steam games.</p>
+<p>- <strong>Native</strong>: run a Linux binary or <code>.AppImage</code> directly.</p>
+<p>- <strong>Flatpak</strong>: launch an installed flatpak app.</p>
+<p>The rest of Game Info (name, artwork, color) is optional and self-explanatory.</p>
+<p><code>Showcase Background</code> is only used by the <a href="#showcase">Showcase</a> interface. It takes an image, a gif, a webp or a video (<code>mp4</code>, <code>webm</code>, <code>mkv</code>, <code>mov</code>).</p>
+<h3 id="runner-wine"><a class="header" href="#runner-wine">Runner (Wine)</a></h3>
+<p>Wine/proton config. Only shown for Wine games. (we’ll see the settings per header)</p>
+<p><strong>Executable</strong></p>
+<p><label class="checkbox-label"><input class="checkbox-img" type="checkbox"><img src="user/ss/2.png" alt="execs"><span class="img-wrapper"><img src="user/ss/2.png" alt="execs"></span></label></p>
+<p>- <strong>Path</strong>: the game’s <code>.exe</code>.</p>
+<p>- <strong>Working Directory</strong>: where the process starts. Empty uses the exe’s folder.</p>
+<p>- <strong>Arguments</strong>: passed to the game, e.g. <code>--skip-intro</code>, <code>-use-d3d12</code>.</p>
+<p>- <strong>Command Prefix</strong>: prepended to the whole launch command, for a custom wrapper.</p>
+<p><strong>Wine</strong></p>
+<p><label class="checkbox-label"><input class="checkbox-img" type="checkbox"><img src="user/ss/3.png" alt="wine"><span class="img-wrapper"><img src="user/ss/3.png" alt="wine"></span></label></p>
+<p>- <strong>Version</strong>: which wine/proton build to use.</p>
+<p>- <strong>Prefix</strong>: the wine prefix. Empty auto-creates a fresh one per game (named <code>&lt;slug&gt;-&lt;id&gt;</code>), the usual setup.</p>
+<p>- <strong>Architecture</strong>: 64- or 32-bit prefix.</p>
+<p><strong>Translation Layers</strong></p>
+<p><label class="checkbox-label"><input class="checkbox-img" type="checkbox"><img src="user/ss/game_layers.png" alt="layers"><span class="img-wrapper"><img src="user/ss/game_layers.png" alt="layers"></span></label></p>
+<p>- <strong>DXVK</strong>: Direct3D 9/10/11 to Vulkan.</p>
+<p>- <strong>VKD3D</strong>: Direct3D 12 to Vulkan. This is <code>VKD3D-Proton</code>, the fork Proton ships, not Wine’s own <code>vkd3d</code>.</p>
+<p>- <strong>DXVK-NVAPI</strong>: exposes NVIDIA features (DLSS, Reflex).</p>
+<p>Toggling a layer on shows a version dropdown under it. <code>Built-in</code> leaves the dlls alone and uses what is already there. Picking a version, instead, makes omikuji install that version.</p>
+<p>Off sets the layer’s dlls to <code>Wine</code>’s builtin ones (<code>=b</code>), so the layer’s own dlls never load even if they are in the prefix. The game gets wined3d instead of DXVK and Wine’s own <code>d3d12</code> (built on Wine’s <code>vkd3d</code>) instead of <code>VKD3D-Proton</code>. <code>DXVK-NVAPI</code> off leaves no nvapi at all, since Wine has no builtin nvapi. On <code>Proton</code> the same overrides are held in place through the runner, explained further down.</p>
+<p><code>VKD3D-Proton</code> uses <code>DXVK</code>’s <code>DXGI</code>, so <code>VKD3D</code> needs <code>DXVK</code> on. With <code>DXVK</code> off the <code>VKD3D</code> toggle is greyed out and the game launches as if it was off. Turning <code>DXVK</code> back on brings back whatever <code>VKD3D</code> was set to.</p>
+<blockquote>
+<p>take these infos a bit careful, I’m pretty confident of all of this but I might be a stupid</p>
+</blockquote>
+<p><code>Built-in</code> differs per runner. On <code>Wine</code> it is whatever dlls are already in the prefix. If the prefix has none for that layer, <code>Built-in</code> is greyed out if a toggle is on, because Wine would fall back to its own Direct3D without saying so. For a prefix that does not exist yet and you’re adding a new game, the note under the dropdown says whether the layer gets installed when the prefix is created at launch, which follows that layer’s <code>auto-install on prefix</code> setting in <code>Settings -&gt; Components</code>. On <code>Proton</code> it is the layer bundled in the runner’s files, which Proton deploys into the prefix at launch.</p>
+<p>Installing a version works the same on both. omikuji copies the version’s dlls into the prefix at launch, and a layer on <code>Built-in</code> gets the runner’s bundled dlls copied instead, so a prefix shared by two games always holds what the game being launched asked for. The runner’s own files are never changed.</p>
+<p>On Proton neither turning a layer off nor picking a version can be done with an environment variable alone. Proton writes its own dll overrides after every hook it exposes, and copies its bundled dlls over the prefix at launch. omikuji writes a <code>user_settings.py</code> into the runner folder, a file Proton imports when present, which reads two environment variables set at launch: one holds the overrides of the layers turned off, the other stops Proton from copying the dlls of the layers with a picked version. Each layer is handled on its own, so a picked <code>DXVK</code> version does not change what happens to <code>VKD3D-Proton</code>. It does nothing when those variables are absent, so the runner behaves normally for Steam and for anything else launching it. I will gladly say Proton, fuck you.</p>
+<p>If a runner already has its own <code>user_settings.py</code>, omikuji leaves it alone and these toggles and versions will not apply. The Runner tab says so, and the same warning shows for a Proton build without the hook.</p>
+<p><strong>Misc</strong></p>
+<p>- <strong>Display</strong>: DPI Scaling with a DPI slider.</p>
+<p>- <strong>Drivers</strong>: the wine Audio Driver (Default, PulseAudio, or ALSA).</p>
+<p>- <strong>Graphics Driver</strong>: X11/Wayland picker.</p>
+<p>- <strong>DLL Overrides</strong>: Key-value pairs of DLLs to override with their path.</p>
+<h3 id="runner-steam"><a class="header" href="#runner-steam">Runner (Steam)</a></h3>
+<p><label class="checkbox-label"><input class="checkbox-img" type="checkbox"><img src="user/ss/steam_runner.png" alt="steam_runner"><span class="img-wrapper"><img src="user/ss/steam_runner.png" alt="steam_runner"></span></label></p>
+<p>- <strong>Application ID</strong>: The Steam application ID of the game.</p>
+<p>- <strong>Arguments</strong>: arguments to pass to the game.</p>
+<h3 id="runner-native"><a class="header" href="#runner-native">Runner (Native)</a></h3>
+<p><label class="checkbox-label"><input class="checkbox-img" type="checkbox"><img src="user/ss/native_runner.png" alt="native_runner"><span class="img-wrapper"><img src="user/ss/native_runner.png" alt="native_runner"></span></label></p>
+<p>- <strong>Executable</strong>: binary or <code>.AppImage</code> of the game path.</p>
+<p>- <strong>Working Directory</strong>: the parent directory of the game.</p>
+<p>- <strong>Arguments</strong>: arguments to pass to the game.</p>
+<p>- <strong>Command Prefix</strong>: prepended to the whole launch command, for a custom wrapper.</p>
+<h3 id="runner-flatpak"><a class="header" href="#runner-flatpak">Runner (Flatpak)</a></h3>
+<p><label class="checkbox-label"><input class="checkbox-img" type="checkbox"><img src="user/ss/flatpak_runner.png" alt="flatpak_runner"><span class="img-wrapper"><img src="user/ss/flatpak_runner.png" alt="flatpak_runner"></span></label></p>
+<p>- <strong>Application ID</strong>: the flatpak application ID of the app.</p>
+<p>- <strong>Arguments</strong>: arguments to pass to the game.</p>
+<h3 id="system"><a class="header" href="#system">System</a></h3>
+<p><strong>Performance</strong>: GameMode (Feral’s <code>gamemoderun</code>) and a CPU core limit.</p>
+<p><strong>Display</strong>: MangoHUD overlay and the GPU to run on. The GPU list comes from your installed Vulkan drivers, handy on multi-GPU setups to pin a game to the dGPU or iGPU.</p>
+<p><strong>Audio</strong>: Reduce Pulse Latency.</p>
+<p><strong>Power</strong>: Prevent Sleep keeps the screen awake while the game runs.</p>
+<p><strong>Discord Rich Presence</strong>: enable Discord Rich Presence for the game.</p>
+<p><strong>Gamescope</strong>: runs the game inside Valve’s gamescope compositor. Enabling it exposes output and game resolution, an FPS and Refresh Rate cap, fullscreen or borderless, integer scaling, and an upscaling filter (FSR, NIS, nearest, linear) and HDR.</p>
+<p><strong>Environment</strong>: env vars to use when launching a game.
+<label class="checkbox-label"><input class="checkbox-img" type="checkbox"><img src="user/ss/game_env.png" alt="envs"><span class="img-wrapper"><img src="user/ss/game_env.png" alt="envs"></span></label></p>
+<p><strong>Sets</strong>: Stored env vars that you can:</p>
+<p>- <strong>Sync</strong> (they will be used along the current game’s ones. Synced ones are not added in the game settings, so, changing a synced set will apply to all games)</p>
+<p>- <strong>Add</strong>: (adding an env set will apply the contained vars to the game settings).</p>
+<p><label class="checkbox-label"><input class="checkbox-img" type="checkbox"><img src="user/ss/env_sets.png" alt="sets"><span class="img-wrapper"><img src="user/ss/env_sets.png" alt="sets"></span></label></p>
+<p><strong>Scripts</strong>:</p>
+<p><label class="checkbox-label"><input class="checkbox-img" type="checkbox"><img src="user/ss/game_scripts.png" alt="game_scripts"><span class="img-wrapper"><img src="user/ss/game_scripts.png" alt="game_scripts"></span></label></p>
+<p>- <strong>Pre-Launch</strong>: Script to run before launching the game (waits for the script to finish before launching the game).</p>
+<p>- <strong>Post-Exit</strong>: Script to run once the game exits (waits for the game to close before running).</p>
+<p>- <strong>Companion</strong>: Script, binary or Wine <code>.exe</code> to run with the game. Windows files (<code>.exe</code>, <code>.bat</code>, <code>.cmd</code>, <code>.msi</code>, <code>.com</code>) run inside the game’s prefix with the game’s runner, if the game isn’t a Wine type, the companion will just make a default prefix for itself.</p>
+<p>When you fill the path field, it’ll show you three more options below it:</p>
+<p><code>Arguments</code>: arguments to pass to the companion. Arguments are passed as they are, so shell variables like <code>$HOME</code> are not expanded here (they still work inside the script itself ofc). You can also use template literals.</p>
+<p><code>When</code>: when to run the companion.</p>
+<p>- <code>After the game</code>: launches the game, then the companion.</p>
+<p>- <code>Before the game</code>: launches the companion, then the game.</p>
+<p>- <code>Instead of the game</code>: omikuji launches only the companion with its own arguments and starting the game is up to the companion. Nothing is implictly passed to it so anything it needs goes in <code>Arguments</code>, for example <code>--game ${game_exe} --dir ${game_dir}</code>. The game’s own launch arguments are not passed either, add <code>${game_args}</code> to include them. For Wine games a Windows companion runs as <code>wine &lt;companion&gt; &lt;arguments&gt;</code> with the game’s runner, prefix and environment variables. A script or a Linux binary runs directly with the game’s environment variables. Not available for Steam games, since Steam starts them on its own and it’s whatever Steam wants to be as usual.</p>
+<p><code>Delay</code>: delay in seconds for the wait between the two (game and companion). For example, if <code>When</code> is <code>After the game</code> and you set <code>delay</code> to <code>10</code>, the game will launch first and then wait 10 seconds before running the companion.</p>
+<h3 id="epic"><a class="header" href="#epic">Epic</a></h3>
+<p><label class="checkbox-label"><input class="checkbox-img" type="checkbox"><img src="user/ss/game_epic.png" alt="epic"><span class="img-wrapper"><img src="user/ss/game_epic.png" alt="epic"></span></label></p>
+<p>Only appears for Epic games.</p>
+<p>- <strong>EOS Overlay</strong>: installs and enables the Epic Online Services overlay for the game (if it’s already installed you still need to enable it here, but it won’t download again).</p>
+<p>- <strong>Auto Sync</strong>: Auto-sync pulls saves before launch and pushes them after exit. Save Path Override covers the case where the path isn’t detected automatically. Note that it won’t find the path if the game was never run first.</p>
+<p>- <strong>DLC</strong>: List of the installed DLCs for the game. <code>Legendary</code> allows you to uninstall them, just hover the dlc you want to remove and click the <code>x</code> on the right.</p>
+<h3 id="gog"><a class="header" href="#gog">GOG</a></h3>
+<p><label class="checkbox-label"><input class="checkbox-img" type="checkbox"><img src="user/ss/game_gog.png" alt="gog_game"><span class="img-wrapper"><img src="user/ss/game_gog.png" alt="gog_game"></span></label></p>
+<p>Only appears for GOG games.</p>
+<p>- <strong>DLC</strong>: List of the installed DLCs for the game. However, unlike <code>Legendary</code>, <code>gogdl</code> DLCs are not uninstallable.</p>
+<p>But! If the page is empty, there’s a cute dino!</p>
+<p><label class="checkbox-label"><input class="checkbox-img" type="checkbox"><img src="user/ss/game_gog_dino.png" alt="dino"><span class="img-wrapper"><img src="user/ss/game_gog_dino.png" alt="dino"></span></label></p>
+<h3 id="gacha-2"><a class="header" href="#gacha-2">Gacha</a></h3>
+<p><label class="checkbox-label"><input class="checkbox-img" type="checkbox"><img src="user/ss/game_gacha.png" alt="gacha_game"><span class="img-wrapper"><img src="user/ss/game_gacha.png" alt="gacha_game"></span></label></p>
+<p>Only appears for gacha games. What it shows depends on the game.</p>
+<p>- <strong>Launch</strong>: toggles and choices that come from the game’s manifest. They don’t store anything on their own: each one adds or removes launch arguments and environment variables on the game, the same ones shown in the <code>System</code> / <code>Runner</code> tabs. A toggle checks whether its own arguments are already set in the game’s settings (launch args or environment variables). If they are, it reads as on, and turning it off removes those same arguments.</p>
+<p>- <strong>Active pack</strong> (Wuthering Waves): which texture pack the game loads, through its <code>-krqlv</code> launch argument. Only installed packs are listed. <code>None</code> removes the argument, and the game won’t start without one as far as I know.</p>
+<p>- <strong>Timeout fix</strong> (HoYo games): sets <code>WINE_TIMEOUT_FIX=1</code> and <code>UMU_USE_STEAM=1</code>. Try enabling it if the game crashes on boot.</p>
+<p>- <strong>DirectX 12</strong> (Zenless Zone Zero): adds the <code>-use-d3d12</code> launch argument.</p>
+<p>- <strong>Voice Packs / Texture Packs</strong>: <code>Installed</code> lists the packs on disk with the space they take, <code>Available</code> lists the rest with their download size. Check the ones you want and hit <code>Install selected</code> to queue them in the downloads page. The game has to be on its latest version to add a pack. To remove one, hover it and click the <code>x</code> on the right. Removing the active <code>texture pack</code> (wuwa) asks for confirmation and switches the game to another installed pack first (the default one, HD, if it’s there). Removing a pack happens right away and doesn’t wait for <code>Save</code>, so be careful with that.</p>
+<p>- <strong>Pull history</strong>: the pulls of each banner and the current pity. Open the pull history inside the game once, then click <code>Refresh</code>. New pulls get added to the ones already saved. If more than one account was used, a dropdown switches between them. The files are saved in <code>pulls_history_dir</code>, see <a href="#configuration-files">Configuration</a>.</p>
+<p><label class="checkbox-label"><input class="checkbox-img" type="checkbox"><img src="user/ss/pull_history.png" alt="pull_history"><span class="img-wrapper"><img src="user/ss/pull_history.png" alt="pull_history"></span></label></p>
+<h2 id="app-settings"><a class="header" href="#app-settings">App Settings</a></h2>
+<p>You can configure the app settings in the <code>Settings</code> tab in the left navbar.</p>
+<p><label class="checkbox-label"><input class="checkbox-img" type="checkbox"><img src="user/ss/settings_app.png" alt="settings"><span class="img-wrapper"><img src="user/ss/settings_app.png" alt="settings"></span></label></p>
+<p>Here’s a little explanation of the settings tabs.</p>
+<p>- <strong>App Settings</strong>: General settings for the app. Mainly behavior. Such as tray toggle, Legendary / GOG threads, Bandwidth limits, update checks, and more.</p>
+<blockquote>
+<p>The <code>API Keys</code> section writes to <code>settings.toml</code> so they apply after a restart.</p>
+</blockquote>
+<p>- <strong>Interface</strong>: This one for whatever is mainly the visual interface of the app. Language, which of the three <a href="#interfaces">interfaces</a> to use, zoom, card settings, icons, highlight logs (and rules), stores and library tabs toggle/drag.</p>
+<p>- <strong>Defaults</strong>: Defaults for games. These will seed the games you’ll create in the library. It applies automatically for installed games, while, if you add them manually, they’ll seed the fields automatically but you can still change them before creating the entry of the game. You can also use the top right button, <code>apply to existing</code>, to apply the defaults to all the games in the library (it has various checkboxes to decide which categories of options to apply to the games in the library).</p>
+<p>- <strong>Presets</strong>: <code>Environment sets</code> and <code>DLL overrides sets</code> for games. Sets are groups of key value pairs that you can copy in a game setting OR sync with the game’s settings (in the game’s settings). Syncing means that it does not copy the pairs in the game settings, but will apply them on top of the game’s ones at launch. So, if you add lets say, a ‘Raytracing’ set and <em>sync</em> it with a game, if you in future change the pairs set, the game will have the new pairs applied without manually editing the game’s settings. It also has <code>Template Literals</code> that allow you to use variables in some fields. For example, <code>${prefixes_path}</code> will resolve the <code>settings.toml</code> <code>paths.prefixes_dir</code> value. Useful if you want to back up your settings, change user, and all games will resolve with the new prefixes path without any manual intervention per-game. You can also make custom ones.</p>
+<blockquote>
+<p>Template Literals allow you do stuff like this. So that you can use variables in some fields, and as shown in the example I can just use this as a global variable that seeds any game I make, and it will resolve the game’s slug for the file name. I’ll just create that file with the parameters and it’s resolved without me having to do anything.</p>
+<p><code>VKSUMI_CONFIG_FILE=${home}/.config/vksumi/custom/${game_slug}.conf</code></p>
+</blockquote>
+<p><label class="checkbox-label"><input class="checkbox-img" type="checkbox"><img src="user/ss/template_literals.png" alt="Template Literals"><span class="img-wrapper"><img src="user/ss/template_literals.png" alt="Template Literals"></span></label></p>
+<p>- <strong>Components</strong>: Here you can manage your layers (<code>dxvk</code>, <code>vkd3d</code>), runners (<code>Wine-Spritz</code>, <code>Proton-GE</code>, <code>Proton-Cachyos</code>, etc.) and runtime (<code>umu-run</code>, <code>legendary</code>, <code>gogdl</code>, <code>nile</code>, <code>noisette</code>, etc.) components. You can add sources for layers and runners from the <code>Add Source</code> button. Manage the already existing ones from the <code>Manage</code> button on each item (changing values, installing from Git releases, etc.). Runtime has a ‘Check for Updates’ button that checks if there’s an update available for any of the runtime components. Also you can reinstall them or delete them with the <code>x</code> button on the right. The <code>Add Source</code> dialog is explained in <a href="#adding-a-component-source">Adding a component source</a> below. <code>Manage found runners</code> and <code>Manage found layers</code> list the runners and layers on disk from any source, grouped by the folder they were found in. You can delete them from there with the <code>x</code> button and found runners also have the Steam button, explained in <a href="#move--symlink-to-steam-compatibilitytoolsd">Move / Symlink to Steam</a>.</p>
+<p>- <strong>Ofuda</strong>: Essentially a prefix manager. Here it shows all your prefixes (in omikuji’s <code>prefixes_path</code> <em>and</em> any prefix used by a game in the library). You can check their sizes, how many games use each prefix (<code>orphan</code> if no game uses it anymore). You can also manage them with the <code>Manage</code> button. It will open a dialog with some information about the prefix and some actions, such as <code>delete prefix</code> and basic <code>winetools</code> commands (<code>winecfg</code>, <code>winetricks</code>, <code>run wine command</code>, <code>kill wineserver</code>, etc.). It will also tell you precisely which games use the prefix. There’s also a <code>new prefix</code> button on the top right of the page. It’ll open a dialog to create a new prefix with a <code>Name</code> field, <code>Runner</code> and <code>Set</code> dropdowns. The <code>Set</code> is essentially <code>Game</code> or <code>Application</code> (they just install a bunch of stuff in the prefix). The <code>Manage</code> dialog also has a <code>Saves</code> action, and once <code>noisette</code> is installed a <code>Native</code> section shows up at the top of the page with a <code>Home</code> row for the saves of native Linux games. Both are explained in <a href="#save-backups">Save backups</a>.</p>
+<p>- <strong>Theme</strong>: Here you can change the theme of the application. There’s a <code>follow system</code> toggle for colors, if enabled it will use <code>KDEPlasmaPlatformTheme6.so</code> to follow the system theme. If off, you can change the <code>Window background</code>, <code>content surface</code>, <code>accent</code>, <code>accent text</code>, <code>text</code>, <code>error</code>, <code>success</code>, <code>warning</code> colors. Also a Font section, same follow system toggle, a font family picker (needs restart) and font sizes dialog that has <code>display</code>, <code>headline</code>, <code>title</code>, <code>subtitle</code>, <code>body</code>, <code>label</code>, <code>caption</code>, and <code>micro</code> spinboxes (also a <code>reset all</code> button). At the bottom there’s a <code>Corner radius</code> section that lets you manage various rounding spinboxes.</p>
+<p>- <strong>About</strong>: Information about the application, including version, license and various links. Also your system information that you can copy paste for opening an issue. Also a current session log button and a clear all logs one.</p>
+<h3 id="adding-a-component-source"><a class="header" href="#adding-a-component-source">Adding a component source</a></h3>
+<p>The <code>Add Source</code> button in <code>Components</code> lets you point omikuji at any repo that publishes runners or layers as release archives.</p>
+<p><label class="checkbox-label"><input class="checkbox-img" type="checkbox"><img src="user/ss/add_runner.png" alt="add source"><span class="img-wrapper"><img src="user/ss/add_runner.png" alt="add source"></span></label></p>
+<p><code>Name</code> and <code>Releases URL</code> are the only required fields. <code>Description</code> is optional and <code>Kind</code> tells omikuji what the thing actually is (<code>Proton</code> or <code>Wine</code> for runners, <code>DXVK</code>, <code>VKD3D</code>, <code>DXVK-NVAPI</code> or <code>Other</code> for layers).</p>
+<p><code>Releases URL</code> takes a plain repo link, like <code>https://github.com/owner/repo</code>. You don’t need to hunt down the API endpoint yourself, links get converted to their releases API automatically. When the link you typed differs from what omikuji will actually call, the converted URL shows up in small monospace right under the field, so you can check it resolved to what you expected. You can also directly enter the releases API URL if you know it.</p>
+<p><code>Latest build priority</code> only shows up for runners, and it’s what makes the <code>-Latest</code> slot pick the right file. Some projects ship several builds per release (<code>_v3</code>, <code>_x86_64_v3</code>, <code>aarch64</code>, and so on) and you probably want a specific one every time. Write the tokens space separated, and the first one that matches wins, so anything further right is a lower priority fallback. If none of them match, omikuji falls back to its normal pick instead of giving up.</p>
+<p><code>Skip releases with no match</code> toggle appears once you’ve written a priority, and it changes what happens when the newest release has nothing matching your tokens. <code>Off</code>, <code>-Latest</code> takes that latest release anyway with the normal pick and follows the priority list. <code>On</code>, it skips an entire release if no match is found. Useful when a project occasionally publishes a release that doesn’t include your build flavour and you’d rather stay on an older one than get the wrong file and/or undesired version.</p>
+<h3 id="move--symlink-to-steam-compatibilitytoolsd"><a class="header" href="#move--symlink-to-steam-compatibilitytoolsd">Move / Symlink to Steam <code>compatibilitytools.d</code></a></h3>
+<p><label class="checkbox-label"><input class="checkbox-img" type="checkbox"><img src="user/ss/runner_move_to_steam.png" alt="runner_move_to_steam"><span class="img-wrapper"><img src="user/ss/runner_move_to_steam.png" alt="runner_move_to_steam"></span></label></p>
+<p>If you want, you can move an installed runner that is in the runners dir to the <code>compatibilitytools.d</code> directory to make it available to Steam (and omikuji), you can just click the Steam button in the runner manager, it’ll open a dialog with the found Steam paths. If there’s only one path it’ll just move it there, if there are multiple paths (and you select more than one, since you could just select one), it’ll copy the runner in each selected path.</p>
+<p>It changes a bit for the <code>-Latest</code> type of runners. In that case, it won’t copy nor move, it’ll symlink the folder to the <code>compatibilitytools.d</code> directory of each selected path. Why? Primarily because this way <code>-Latest</code> runners won’t be duplicated in the runner selection dropdowns, and then because we have to manage the update of the runner on new releases. Also, only when we symlink, omikuji will overwrite the <code>compatibilitytool.vdf</code> file in the runner’s folder to a generic <code>&lt;runnername&gt;-Latest</code>, with this when updating the runner, Steam won’t deselect it for games that use it. (yes, Steam reads that file, if the display or internal name of the runner changes, Steam will deselect it from the games you’re using it on, this prevents that.). Also, if you re-open the dialog, and there’s a symlink already, you will be able to uncheck the path and remove the symlink (once you apply the edits ofc).</p>
+<h3 id="save-backups"><a class="header" href="#save-backups">Save backups</a></h3>
+<p>Save backups are done by <a href="https://github.com/reakjra/noisette">noisette</a> which omikuji installs as a runtime component. If missing, the saves dialog shows an <code>Install noisette</code> button or you can install it from <code>Settings -&gt; Components</code>.</p>
+<p>The saves dialog opens from the <code>Saves</code> action in a prefix’s <code>Manage</code> dialog in Ofuda. For native Linux games it opens from the <code>Home</code> row in the <code>Native</code> section at the top of the Ofuda page. It has two tabs:</p>
+<p>- <strong>Back up</strong>: lists the games with saves found in that prefix (or in your home for <code>Home</code>) with how many files they have and their size. Check the ones you want and press <code>Back up</code>. Each backup is a new snapshot and only the newest ones are kept per game (<code>Settings -&gt; App -&gt; Saves -&gt; Snapshots kept per game</code>, 10 by default and up to 20). Backing up a save that is equal to an already existing snapshots doesn’t create a new one.</p>
+<p>- <strong>Restore</strong>: lists the games you have backups of. Check the ones to restore, pick the snapshot from the dropdown on each row (newest first) and press <code>Restore</code>. The saves are written into the prefix (or home) the dialog was opened from so a backup made from one prefix can be restored into another one. The trash button next to the dropdown deletes that snapshot and with two or more games checked a <code>Delete selected</code> button deletes all of their backups.</p>
+<h2 id="library-overview"><a class="header" href="#library-overview">Library Overview</a></h2>
+<p><label class="checkbox-label"><input class="checkbox-img" type="checkbox"><img src="user/ss/library_overview.png" alt="library_overview"><span class="img-wrapper"><img src="user/ss/library_overview.png" alt="library_overview"></span></label></p>
+<p>Just some things about the main library. On the left there’s the navbar with the various categories for games and below them the stores, and at the bottom of the navbar we have the <code>Downloads</code> and <code>Settings</code> tabs (settings opens a dialog, downloads is a page). At center there’s the main library view. When you click a game card, it’ll outline it with an accent color and will show the bottom floating bar. In order, the floating bar has: Game title, Playtime, Last Played, Runner of the game on the left, then on the far right, still in order: Wine button (opens a context menu with <code>Configure (winecfg)</code>, <code>winetricks</code>, <code>Registry (regedit)</code>, <code>Command Prompt (cmd)</code>, <code>File Explorer (explorer)</code>, <code>Run EXE in prefix...</code>, <code>Run wine command...</code>, <code>Kill wineserver</code>). Running one of these will execute the corresponding action inside the selected game’s prefix (also, they’re 1:1 to the <code>Ofuda</code> buttons. Run wine command simply opens a dialog with a field where you can execute any wine command (winetricks is slow as balls to scroll through)). Then a gear button that opens the selected game settings, and a play button (has various states. <code>Play</code>, <code>Stop</code>, <code>Starting</code>.)</p>
+<p>At the top of the library view there’s a search bar. On the far right on the same row (top right edge of the window) there are four buttons. In order: <code>Draw a fortune</code> (draws a random game from the library), <code>Console Mode</code> (opens console mode), <code>Quick settings</code> (opens quick settings popup for the library), <code>+</code> (opens a popup with <code>Add Game</code> and <code>Install Script</code> entries).</p>
+<p>You can select more than one game at once. <code>Ctrl</code> + click adds or removes a card from the selection, <code>Shift</code> + click selects every visible card between the selected one and the one you clicked. With the keyboard <code>Shift</code> + arrows grows the selection and on a controller you can hold <code>Select</code> (<code>View</code> / <code>Create</code>) while moving with the d-pad.</p>
+<p>Right clicking a card that is part of the selection opens the context menu for all the selected games, with: <code>Merge</code>, <code>Add to favorites</code> / <code>Remove from favorites</code>, <code>Hide</code> / <code>Unhide</code>, <code>Categories</code>, <code>Shortcuts</code> and <code>Remove N games</code> (hold <code>shift</code> for <code>Remove + prefixes</code>).</p>
+<p><code>Merge</code> puts the selected games under one card and the card you right clicked is the one that stays visible. Each game keeps its own settings and logic, they’ll just live in one slot. It works with any game, like the Global and CN editions of a gacha or the same game from two stores.</p>
+<p>If <code>Sort by</code> is set to <code>Custom</code>, you can hold a card with left click and drag it to a new position. While dragging, a line in the accent color shows where the card will land. Dragging a card that is part of the selection moves all the selected games together in their current order.</p>
+<p>Right clicking on a game card will open a context menu. Its entries are:</p>
+<p>- <strong>Play</strong>: starts the game.</p>
+<p>- <strong>Versions</strong>: only on merged games. Lists the games under the card and clicking one makes the card show it. <code>Unmerge</code> gives every game its own card back.</p>
+<p>- <strong>Logs</strong>: opens the game logs subdialog. <code>Show window</code>, opens a seperate Omikuji window with the game’s logs. <code>Open folder</code>, opens the folder with the game’s store log files.</p>
+<p>- <strong>Configure</strong>: opens the game settings dialog.</p>
+<p>- <strong>Categories</strong>: opens the game categories dialog.</p>
+<p>- <strong>Add to favorites / Remove from favorites</strong>: adds/removes the game from the favorites list.</p>
+<p>- <strong>Hide/Unhide</strong>: hides/unhides the game from the library.</p>
+<p>- <strong>Shortcuts</strong>: opens the game shortcuts subdialog. <code>Create desktop shortcut</code>, <code>Create application menu shortcut</code>, <code>Create Steam shortcut</code>. If they already exist, it’ll be <code>Remove</code>.</p>
+<p>- <strong>Manage</strong>: see <a href="#manage">Manage</a>.</p>
+<p>- <strong>Remove</strong>: removes the game entry. Hold <code>shift</code> and it becomes <code>Remove + prefix</code>, it will open a dialog to confirm. It will remove the game entry from the library and delete the game prefix.</p>
+<h3 id="manage"><a class="header" href="#manage">Manage</a></h3>
+<p>- <strong>Browse Files</strong>: opens the game files in the file manager.</p>
+<p>- <strong>Duplicate</strong>: duplicates the game entry.</p>
+<h4 id="gacha-games"><a class="header" href="#gacha-games">Gacha Games</a></h4>
+<p>- <strong>Repair</strong>: repairs the game installation. Most gacha games support it but some may not.</p>
+<h4 id="epic-games--gog--amazon-games-1"><a class="header" href="#epic-games--gog--amazon-games-1">Epic Games / GOG / Amazon Games</a></h4>
+<p>- <strong>Check for updates</strong>: checks for updates for the game and queues them in the downloads page if present.</p>
+<p>- <strong>Uninstall</strong>: removes the game installation (both from the library and the files on disk, also clears the <code>Legendary</code>/<code>gogdl</code>/<code>nile</code> <code>.json</code> files).</p>
+<h3 id="quick-settings"><a class="header" href="#quick-settings">Quick Settings</a></h3>
+<p><label class="checkbox-label"><input class="checkbox-img" type="checkbox"><img src="user/ss/quick_settings.png" alt="quick_settings"><span class="img-wrapper"><img src="user/ss/quick_settings.png" alt="quick_settings"></span></label></p>
+<p>- <strong>Card size</strong>: slider for the card size.</p>
+<p>- <strong>Card spacing</strong>: slider for the card spacing.</p>
+<p>- <strong>Sort by</strong>: dropdown for sorting the cards. <code>Custom</code> allows to hold a card (or a selection of cards) with the left-click and drag it to reorder. <code>Date added</code>, <code>Name A-Z</code>, <code>Name Z-A</code></p>
+<p>- <strong>Card style</strong>: dropdown for the card style. <code>Normal</code>, <code>Fit</code>, <code>Frameless</code>, <code>Vignette</code> (default), <code>Poster</code>.</p>
+<p>- <strong>Show hidden games</strong>: toggle for showing hidden games.</p>
+<h2 id="interfaces"><a class="header" href="#interfaces">Interfaces</a></h2>
+<p>Omikuji has three interfaces. They share the same process, so it shouldn’t be a problem for downloads and such. Switch between them from <code>Settings -&gt; Interface</code>.</p>
+<p>- <strong>Desktop</strong>: the default one, described in <a href="#library-overview">Library Overview</a>.</p>
+<p>- <strong>Showcase</strong>: one game at a time with its artwork as the background.</p>
+<p>- <strong>Console</strong>: fullscreen and made for controllers. It also opens from the <code>Console Mode</code> button in the other two. <code>Esc</code> or <code>B</code> in its library goes back to the previous interface. Running <code>omikuji console</code> starts omikuji locked in it: there’s no way back to the other interfaces and the quick settings menu has a <code>Quit</code> button.</p>
+<h3 id="showcase"><a class="header" href="#showcase">Showcase</a></h3>
+<p><label class="checkbox-label"><input class="checkbox-img" type="checkbox"><img src="user/ss/showcase.png" alt="showcase"><span class="img-wrapper"><img src="user/ss/showcase.png" alt="showcase"></span></label></p>
+<p>The vertical strip on the right has the games in the library. Clicking one selects it, right clicking opens the same context menu as a library card and the <code>+</code> at the end of the strip adds a game. The button above all the games switches category. Selecting more than one game works like in the library: <code>Ctrl</code> / <code>Shift</code> + click, <code>Shift</code> + <code>Up</code> / <code>Down</code> or holding <code>Select</code> on a controller.</p>
+<p>The play button is at the bottom right and the round button inside itself opens the game’s context menu.</p>
+<p>The buttons at the top left are: <code>Store</code>, <code>Downloads</code>, <code>Draw a fortune</code>, <code>Console Mode</code> and <code>Settings</code>.</p>
+<p>The background of the showcase mode is the first one available out of these:</p>
+<ol>
+<li>the game’s <code>Showcase Background</code></li>
+<li>the publisher’s official background for gacha games</li>
+<li>the game’s banner</li>
+</ol>
+<p>If there are none, Moyu will be sure to alert you. :3</p>
+<p>Gacha games can also show the publisher’s banners and news at the bottom left. Clicking one opens it in the browser.</p>
+<p>With this interface on, <code>Settings -&gt; Interface</code> has a few more settings. <code>Layout</code> is <code>Floating</code> by default, <code>Docked</code> attaches the games to the left edge of the window and moves the buttons to the top right. <code>Games alignment</code> puts the games at the top, center or bottom in both layouts. <code>News</code> shows or hides the banners and news and <code>News size</code> changes how big they are. <code>Frosted panels</code> blurs the background behind the panels. <code>Frost strength</code> is how blurred it gets and <code>Frost quality</code> is the resolution of the blur, mostly visible at a low strength. <code>Add button on top</code> moves the <code>+</code> from the strip to the row with the other buttons. <code>Window buttons</code> shows the minimize and close buttons.</p>
+<h2 id="community-scripts"><a class="header" href="#community-scripts">Community Scripts</a></h2>
+<p><label class="checkbox-label"><input class="checkbox-img" type="checkbox"><img src="user/ss/community_scripts.png" alt="community_scripts"><span class="img-wrapper"><img src="user/ss/community_scripts.png" alt="community_scripts"></span></label></p>
+<p>Community scripts are essentially a DSL, made with <code>.toml</code> files and hosted in the <a href="https://github.com/omikuji-launcher/omikuji-scripts">scripts repository</a>. They allow a user to run them for installing launchers, editing prefixes and such.</p>
+<p>To install one, click the <code>+</code> button and select <code>Install Script</code> in the tiny popup. The dialog will normally just show the locally installed scripts in the scripts directory. To query online ones, just type something in the search bar. They’ll get listed. A script item has: an icon, a name, a small download icon beside it if it’s not installed, below them a short description and on the far right the author name on top of the last updated date.</p>
+<p>Clicking a script pulls it locally and opens a new dialog. The fields in it are all declared in the script’s <code>.toml</code> file. The only thing that is always present is the <code>show source</code> button that expands a code block with the script’s source code. For more information, see the <a href="https://github.com/omikuji-launcher/omikuji-scripts/blob/master/README.md">scripts documentation</a>.</p>
+<h2 id="run-with-omikuji"><a class="header" href="#run-with-omikuji">Run with Omikuji</a></h2>
+<p>Omikuji can run any Windows <code>.exe</code> or open a link like <code>magnet:</code> or <code>novetus://</code> inside a prefix without adding it to the library. Right click a <code>.exe</code> in your file manager and pick <code>Open With</code> &gt; <code>Omikuji</code> or run it from a terminal:</p>
+<pre><code class="language-sh">omikuji /path/to/setup.exe
+omikuji 'magnet:?xt=urn:btih:...'
+</code></pre>
+<p>Pick a runner and a prefix or select a game to use its settings.</p>
+<p>The output of each run is saved to the <code>runs</code> folder in the logs directory. Turn on <code>Show logs</code> to also open the log window when the program starts.</p>
+<p>If you want browsers to forward specific links directly to Omikuji:</p>
+<pre><code class="language-sh">xdg-mime default io.github.reakjra.omikuji.desktop x-scheme-handler/&lt;scheme&gt;
+</code></pre>
+<h2 id="keyboard-and-controller"><a class="header" href="#keyboard-and-controller">Keyboard and Controller</a></h2>
+<p>The whole app can be used without a mouse (hi steam deck user). Pressing an arrow key, <code>Tab</code> or any controller button switches to keyboard mode: the mouse cursor hides and the focused element gets an outline. Moving or clicking the mouse switches back. <code>Enter</code> and <code>Space</code> alone don’t switch modes (that’d be dumb wouldn’t it.).</p>
+<h3 id="keyboard"><a class="header" href="#keyboard">Keyboard</a></h3>
+<p>- <strong>Arrow keys</strong>: move the focus to the nearest element in that direction.</p>
+<p>- <strong>Tab / Shift+Tab</strong>: jump to the next / previous section. In the main window the sections are the sidebar, the top bar, the page content and the game bar at the bottom. In dialogs they’re the dialog content and its buttons.</p>
+<p>- <strong>Enter / Space</strong>: press the focused button, toggle the focused switch or open the focused dropdown. On a library card it plays the game, or stops it if it’s running. On a store card it opens the install dialog, etc. Actions, whatever you want to call them.</p>
+<p>- <strong>Esc</strong>: closes the open dialog or popup. In the library it clears the selection.</p>
+<p>- <strong>Shift+Arrow keys</strong>: in the library, grows the selection to more games.</p>
+<p>- <strong>Ctrl+F</strong>: focuses the library search bar. In the game logs window it focuses the logs search instead.</p>
+<p>- <strong>Ctrl+Tab / Ctrl+Shift+Tab</strong>: next / previous sidebar entry (library tabs, stores, downloads, settings, game settings, etc.). In a dialog with tabs (like the store install dialogs) it switches tab instead.</p>
+<p>- <strong>Left / Right</strong> on a slider, number field or segmented control: changes its value.</p>
+<p>- <strong>Dropdowns</strong>: <code>Up</code> / <code>Down</code> moves the selection on the next / previous item, <code>Enter</code> picks, <code>Esc</code> closes without changing anything.</p>
+<p>- <strong>Right-click menus</strong>: <code>Up</code> / <code>Down</code> move, <code>Enter</code> picks, <code>Right</code> opens a submenu, <code>Left</code> goes back to the parent menu.</p>
+<p>- <strong>E</strong>: opens the settings of the selected game.</p>
+<p>- <strong>Q</strong>: opens the wine tools menu of the selected game if available.</p>
+<p>- <strong>F</strong> or the <strong>Menu key</strong>: opens the right-click menu of the selected game.</p>
+<p>- <strong>V</strong>: shows the next version of the selected game if it’s merged with others. Versions the current category would hide are skipped.</p>
+<p>- <strong>Ctrl+Plus / Ctrl+Minus / Ctrl+0</strong>: UI scale up / down / reset. <code>Ctrl+ Arrow Up</code> and <code>Ctrl+Arrow Down</code> too. Each interface remembers its own zoom.</p>
+<p><code>E</code>, <code>Q</code> and <code>V</code> only work in the library with exactly one game selected. <code>F</code> works with any selection and opens the menu for all the selected games.</p>
+<h3 id="controller"><a class="header" href="#controller">Controller</a></h3>
+<p>Buttons are named after the Xbox layout, the position is the same on other controllers of course.</p>
+<p>- <strong>D-pad / Left stick</strong>: same as the arrow keys.</p>
+<p>- <strong>Hold Select (View / Create) + D-pad</strong>: same as <code>Shift+Arrow keys</code>.</p>
+<p>- <strong>A</strong> (bottom button): same as <code>Enter</code>.</p>
+<p>- <strong>B</strong> (right button): same as <code>Esc</code>.</p>
+<p>- <strong>RB / LB</strong>: same as <code>Ctrl+Tab</code> / <code>Ctrl+Shift+Tab</code>.</p>
+<p>- <strong>RT / LT</strong>: same as <code>Tab</code> / <code>Shift+Tab</code>.</p>
+<p>- <strong>Start</strong>: same as <code>E</code>, opens the selected game’s settings.</p>
+<p>- <strong>Y</strong> (top button): same as <code>F</code>, opens the selected game’s right-click menu.</p>
+<p>- <strong>X</strong> (left button): same as <code>Q</code>, opens the selected game’s wine tools menu.</p>
+<p>- <strong>Right stick click</strong> (R3): same as <code>V</code>, shows the next version of the selected game.</p>
+<hr>
+<h2 id="qa"><a class="header" href="#qa">Q&amp;A</a></h2>
+<h3 id="where-does-omikuji-install-its-own-stuff-creates-prefixes-and-store-stuff-and-can-i-change-it"><a class="header" href="#where-does-omikuji-install-its-own-stuff-creates-prefixes-and-store-stuff-and-can-i-change-it">Where does omikuji install its own stuff, creates prefixes and store stuff? and can I change it?</a></h3>
+<p>See <a href="#paths">Configuration &gt; <code>[paths]</code></a>.</p>
+<h3 id="what-does-omikuji-manage-on-disk"><a class="header" href="#what-does-omikuji-manage-on-disk">What does omikuji manage on disk?</a></h3>
+<p>Everything omikuji creates or edits, grouped by where it lives. Paths under <code>~/.local/share/omikuji</code> are the defaults and follow whatever you set in <a href="#paths"><code>[paths]</code></a>.</p>
+<h4 id="omikujis-own-folders"><a class="header" href="#omikujis-own-folders">Omikuji’s own folders</a></h4>
+<p>- <code>~/.config/omikuji/</code>: <code>settings.toml</code>, <code>app.toml</code>, <code>theme.toml</code>, <code>defaults.toml</code> and <code>components.toml</code>. <code>[paths]</code> can’t move this folder since <code>settings.toml</code> is the file that says where every other folder is, use the <code>OMIKUJI_ROOT</code> env var instead.</p>
+<p>- <code>library/</code>: one <code>.toml</code> per game.</p>
+<p>- <code>components/runners</code>, <code>components/layers</code>: runners and DXVK / VKD3D-Proton / dxvk-nvapi builds.</p>
+<p>- <code>components/tools</code>: companion tools that run alongside a game, like the ones a gacha manifest suggests.</p>
+<p>- <code>prefixes/</code>: wine prefixes created by omikuji.</p>
+<p>- <code>gachas/</code>: gacha manifests fetched from the registry and versions storing.</p>
+<p>- <code>scripts/</code>: installed community scripts.</p>
+<p>- <code>saves/</code>: save backups made through <code>noisette</code>.</p>
+<p>- <code>runtime/</code>: the runtime components (<code>umu</code>, <code>hpatchz</code>, <code>legendary</code>, <code>gogdl</code>, <code>nile</code>, the dummy <code>EpicGamesLauncher.exe</code>, etc.) and store state like <code>gogdl</code> and <code>nile</code>’s config, auth, installed games, etc.</p>
+<p>- <code>cache/</code>: stores’ libraries, cover art, and <code>cache/downloads/queue.json</code> (downloads page entries).</p>
+<p>- <code>cache/logs/</code>: <code>app/</code> holds omikuji’s own logs (<code>omikuji_&lt;date&gt;_&lt;time&gt;.log</code>, the newest one is the current session) and <code>games/&lt;slug&gt;_&lt;id&gt;/</code> holds game logs when saving them to disk is enabled. Each folder keeps the newest 3 files by default, set by <code>Log files kept per game</code> in Settings &gt; App. Settings &gt; About &gt; Clear logs deletes every log that isn’t being written.</p>
+<h4 id="runner-folders"><a class="header" href="#runner-folders">Runner folders</a></h4>
+<p>- <code>.omikuji.json</code>: written inside every runner omikuji installs. It holds the source and release tag the runner came from.</p>
+<p>- <code>&lt;Source&gt;-Latest</code> (e.g. <code>GE-Proton-Latest</code>): a normal runner folder with a fixed name. When a newer release comes out, its content is replaced and the name stays the same, so games using it never need to be edited.</p>
+<p>- <code>user_settings.py</code>: written into a <code>Proton</code> runner the first time a game on it turns a translation layer off (<code>DXVK</code>, <code>VKD3D-Proton</code>, etc.) or picks a version for one. <code>Proton</code> imports this file on its own, and omikuji uses it to stop <code>Proton</code> from putting back the DLL overrides you disabled, or from copying its own DLLs over the version you picked. It does nothing unless the game was launched by omikuji with a layer turned off or a version picked, so the same runner used by Steam or other launchers behaves as if nothing was touched. If a runner already has a <code>user_settings.py</code> that isn’t omikuji’s, it is left alone and the layer toggles and versions won’t apply on that runner (also noted in the UI with a warning).</p>
+<p>- <code>.omikuji-dll-override.json</code> and <code>*.omikuji-bak</code>: left by older omikuji versions, which swapped a runner’s bundled DLLs in <code>files/lib/wine/</code> for the picked version. The next launch of a game on that runner puts the original files back and deletes both.</p>
+<h4 id="wine-prefixes"><a class="header" href="#wine-prefixes">Wine prefixes</a></h4>
+<p>- <code>drive_c/windows/system32</code> and <code>syswow64</code>: translation layer DLLs are copied here at launch. On wine runners these are the <code>DXVK</code> / <code>VKD3D-Proton</code> / <code>dxvk-nvapi</code> versions the game has enabled.</p>
+<p>- Epic Games’ games: an Epic launcher registry key is added to the prefix, and <code>drive_c/windows/command/EpicGamesLauncher.exe</code> is copied in, because some games refuse to start without them.</p>
+<h4 id="steam-1"><a class="header" href="#steam-1">Steam</a></h4>
+<p>- <code>compatibilitytools.d/&lt;runner&gt;</code>: a symlink (or the moved runner itself if not a <code>-Latest</code> type) when a runner is exposed to Steam from the <code>Components</code> settings. For symlinked runners (<code>-Latest</code> types), the tool name inside the runner’s <code>compatibilitytool.vdf</code> is rewritten to the folder name, so a <code>-Latest</code> runner shows up under the same name and Steam doesn’t deselect it when the runner is updated.</p>
+<p>- <code>userdata/&lt;id&gt;/config/shortcuts.vdf</code>: the entry added by “Add to Steam”.</p>
+<p>- <code>userdata/&lt;id&gt;/config/grid/</code>: the game’s art for that shortcut (<code>&lt;appid&gt;.jpg</code>, <code>&lt;appid&gt;_hero.jpg</code>, <code>&lt;appid&gt;p.jpg</code>, <code>&lt;appid&gt;_icon.png</code>).</p>
+<h4 id="desktop--others"><a class="header" href="#desktop--others">Desktop &amp; Others</a></h4>
+<p>- <code>~/.local/share/applications/omikuji.&lt;slug&gt;-&lt;id&gt;.desktop</code> or <code>~/Desktop/omikuji.&lt;slug&gt;-&lt;id&gt;.desktop</code>: desktop shortcuts, running <code>omikuji run &lt;slug&gt;_&lt;id&gt; --notify-gui</code>.</p>
+<p>- <code>~/.local/share/icons/hicolor/256x256/apps/steam_icon_&lt;appid&gt;.png</code>: a symlink to the game’s icon, (for anything like docks, shell previews, etc.).</p>
+<h4 id="game-install-folders-gachas"><a class="header" href="#game-install-folders-gachas">Game install folders (gachas)</a></h4>
+<p>These only exist while an install or update is in progress, paused, or failed. They are removed when it finishes or is cancelled.</p>
+<p>- <code>.omikuji-dl-&lt;game&gt;</code>: downloaded archive parts of an install. Created next to the install path, or inside the temp path if one is set.</p>
+<p>- <code>.omikuji-update-&lt;game&gt;</code>: the same for updates.</p>
+<p>- <code>.omikuji-patch</code>: a staging folder inside the install path while a patch is being applied.</p>
+<p>- <code>*.parts</code> and <code>*.omikuji-parts</code>: small journals next to a partially downloaded file, recording which pieces are already done so a paused download resumes where it stopped.</p>
+<h3 id="my-store-page-is-empty-or-it-says-im-not-logged-in"><a class="header" href="#my-store-page-is-empty-or-it-says-im-not-logged-in">My store page is empty, or it says I’m not logged in</a></h3>
+<p>See <a href="#logging-into-epic-games--gog--amazon-games">Logging into Epic Games / GOG / Amazon Games</a>.</p>
+<h3 id="why-cant-i-install-steam-games-from-omikuji"><a class="header" href="#why-cant-i-install-steam-games-from-omikuji">Why can’t I install Steam games from omikuji?</a></h3>
+<p>See <a href="#steam">Steam</a>.</p>
+<h3 id="how-do-i-add-a-game-that-doesnt-come-from-a-store"><a class="header" href="#how-do-i-add-a-game-that-doesnt-come-from-a-store">How do I add a game that doesn’t come from a store?</a></h3>
+<p>See <a href="#manually">Manually</a>.</p>
+<h3 id="can-i-install-a-dlc-epic-games--gog-for-a-game-already-installed"><a class="header" href="#can-i-install-a-dlc-epic-games--gog-for-a-game-already-installed">Can I install a DLC (Epic Games / GOG) for a game already installed?</a></h3>
+<p>See <a href="#epic-games--gog--amazon-games">Installing DLC (Epic Games / GOG)</a>.</p>
+<h3 id="how-do-i-run-a-random-exe-inside-a-games-prefix"><a class="header" href="#how-do-i-run-a-random-exe-inside-a-games-prefix">How do I run a random <code>.exe</code> inside a game’s prefix?</a></h3>
+<p>See <a href="#run-with-omikuji">Run with Omikuji</a> or the Wine button in <a href="#library-overview">Library Overview</a>.</p>
+<h3 id="whats-the-difference-between-copying-and-syncing-an-env-set"><a class="header" href="#whats-the-difference-between-copying-and-syncing-an-env-set">What’s the difference between copying and syncing an env set?</a></h3>
+<p>See <a href="#app-settings">App Settings</a>.</p>
+<h3 id="how-do-i-make-a-runner-available-to-steam"><a class="header" href="#how-do-i-make-a-runner-available-to-steam">How do I make a runner available to Steam?</a></h3>
+<p>See <a href="#move--symlink-to-steam-compatibilitytoolsd">Move / Symlink to Steam <code>compatibilitytools.d</code></a>.</p>
+<h3 id="what-are-community-scripts-and-how-do-i-install-one"><a class="header" href="#what-are-community-scripts-and-how-do-i-install-one">What are community scripts and how do I install one?</a></h3>
+<p>See <a href="#community-scripts">Community Scripts</a>.</p>
+<h3 id="how-do-i-point-omikuji-at-my-own-scripts-registry"><a class="header" href="#how-do-i-point-omikuji-at-my-own-scripts-registry">How do I point omikuji at my own scripts registry?</a></h3>
+<p>See <a href="#scripts">Configuration &gt; <code>[scripts]</code></a>.</p>
+<h3 id="how-do-i-change-the-card-size-sorting-or-hide-games"><a class="header" href="#how-do-i-change-the-card-size-sorting-or-hide-games">How do I change the card size, sorting, or hide games?</a></h3>
+<p>See <a href="#quick-settings">Quick Settings</a>.</p>
+<h3 id="how-do-i-uninstall-a-epic-games--gog--amazon-games-game"><a class="header" href="#how-do-i-uninstall-a-epic-games--gog--amazon-games-game">How do I uninstall a Epic Games / GOG / Amazon Games game?</a></h3>
+<p>see <a href="#library-overview">Uninstalling a Game</a></p>
+<h3 id="can-omikuji-use-wine-and-proton-builds-already-installed-on-my-system"><a class="header" href="#can-omikuji-use-wine-and-proton-builds-already-installed-on-my-system">Can omikuji use wine and proton builds already installed on my system?</a></h3>
+<p>Yes, they’re picked up automatically, no configuration needed. The runner dropdown lists omikuji’s own runners, every Proton in Steam’s various <code>compatibilitytools.d</code> directories and your system wine.</p>
+<h3 id="how-do-i-update-a-game"><a class="header" href="#how-do-i-update-a-game">How do I update a game?</a></h3>
+<p>Several ways:</p>
+<p>- <strong>Epic Games / GOG</strong>: Right click on the game in the library and select “Manage -&gt; Check for updates”. Or you can enable the toggles that check for updates on game launch.</p>
+<p>- <strong>Amazon Games</strong>: Right click on the game in the library and select “Manage -&gt; Check for updates”. There’s no on-launch toggle for Amazon Games.</p>
+<p>- <strong>Gacha</strong>: Gachas are <em>always</em> checked on launch.</p>
+<p>All of them share the <code>Settings -&gt; App -&gt; Check for updates on app launch</code> toggle. If on, it’ll check for updates for every store and queues them in the downloads page if there are any.</p>
+<h3 id="do-i-need-umu"><a class="header" href="#do-i-need-umu">Do I need umu?</a></h3>
+<p>Only for Proton. The app doesn’t implicitly install umu for you. You have a toggle in the welcome page or you can install it <code>Settings -&gt; Components -&gt; Runtime -&gt; Install</code> on umu’s button. It will ask you if you want to install umu in other occasions such as when you launch a game with proton but umu is not installed. Also if you have umu installed system-wide, omikuji will use that.</p>
+<h3 id="a-game-ran-once-and-now-my-dll-overrides-layers-are-still-in-place"><a class="header" href="#a-game-ran-once-and-now-my-dll-overrides-layers-are-still-in-place">A game ran once and now my DLL overrides (layers) are still in place</a></h3>
+<p>The runner itself is never changed, the picked version lives in the game’s prefix. On <code>Proton</code>, set the layer back to <code>Built-in</code> (or turn its toggle off) and run the game again, and omikuji copies the runner’s own dlls back into the prefix. On <code>Wine</code> the dlls stay in the prefix, and turning the toggle off makes the game ignore them.</p>
+<h3 id="where-are-the-logs"><a class="header" href="#where-are-the-logs">Where are the logs?</a></h3>
+<p>For games, logs can be seen by right clicking the game card and selecting <code>Show logs</code>. It will open a new window with the logs when you run the game. Also comes with a search (<code>Ctrl+F</code>), <code>clear</code>, <code>Copy all</code> and <code>Save</code> buttons. Or you can enable the automatic save on disk in <code>Settings -&gt; App -&gt; Save game logs to disk</code>.</p>
+<h3 id="can-i-install-the-same-game-twice"><a class="header" href="#can-i-install-the-same-game-twice">Can I install the same game twice?</a></h3>
+<p>For Epic Games, GOG and Amazon Games, no. But you can install as many copies as you want of a gacha game.</p>
+<h3 id="can-i-use-omikuji-for-regular-apps-instead-of-games"><a class="header" href="#can-i-use-omikuji-for-regular-apps-instead-of-games">Can I use omikuji for regular apps instead of games?</a></h3>
+<p>Yes. Add the app the same way as a game and assign it a custom category. There is no separate “Apps” section, so it will also appear under All Games. For apps, <code>Wine-Staging</code> is usually a better runner than a Proton one, since Proton carries fixes meant for games (i think. maybe. i dont know to be fair i just read it is better).</p>
+<div style="break-before: page; page-break-before: always;"></div>
+<h1 id="configuration-files"><a class="header" href="#configuration-files">Configuration files</a></h1>
+<p>Main config lives at <code>~/.config/omikuji/settings.toml</code>, next to <code>app.toml</code>, <code>theme.toml</code>, <code>defaults.toml</code> and <code>components.toml</code>. Set the <code>OMIKUJI_ROOT</code> environment variable to keep all five in another folder, for example <code>OMIKUJI_ROOT=~/.local/share/omikuji</code> for the folder older versions used. Edit it and restart to apply (<code>app.toml</code> and the others are live-watched).</p>
+<p>Most sections rarely need touching. However older installs may be missing some keys added in later versions. The app fallbacks internally, but if you need to override one that misses in your <code>settings.toml</code> just check down here.</p>
+<h2 id="settingstoml"><a class="header" href="#settingstoml"><code>settings.toml</code></a></h2>
+<h3 id="paths"><a class="header" href="#paths"><code>[paths]</code></a></h3>
+<p>Where omikuji keeps its data.</p>
+<pre><code class="language-toml">[paths]
+library_dir = "/home/reakjra/.local/share/omikuji/library"
+gachas_dir = "/home/reakjra/.local/share/omikuji/gachas"
+pulls_history_dir = "/home/reakjra/.local/share/omikuji/gachas/pulls_history"
+components_dir = "/home/reakjra/.local/share/omikuji/components"
+runners_dir = "/home/reakjra/.local/share/omikuji/components/runners"
+layers_dir = "/home/reakjra/.local/share/omikuji/components/layers"
+tools_dir = "/home/reakjra/.local/share/omikuji/components/tools"
+prefixes_dir = "/home/reakjra/.local/share/omikuji/prefixes"
+cache_dir = "/home/reakjra/.local/share/omikuji/cache"
+logs_dir = "/home/reakjra/.local/share/omikuji/cache/logs"
+runtime_dir = "/home/reakjra/.local/share/omikuji/runtime"
+scripts_dir = "/home/reakjra/.local/share/omikuji/scripts"
+saves_dir = "/home/reakjra/.local/share/omikuji/saves"
+desktop_dir = "/home/reakjra/Desktop"
+</code></pre>
+<p>A leading <code>~</code> is expanded to <code>$HOME</code> on read (crazy right?).</p>
+<p>Answering Yes to the XDG question on first launch seeds <code>cache_dir</code> as <code>~/.cache/omikuji</code> and <code>logs_dir</code> as <code>~/.local/state/omikuji/logs</code> instead.</p>
+<p><code>desktop_dir</code> is where desktop shortcuts go. It starts as your XDG desktop folder, if somehow you manage to not have any set, <code>~/Desktop</code> is used as a fallback.</p>
+<h3 id="assets"><a class="header" href="#assets"><code>[assets]</code></a></h3>
+<p>Where gacha manifests and artwork are fetched from.</p>
+<pre><code class="language-toml">[assets]
+fetch_url = "https://raw.githubusercontent.com/omikuji-launcher/omikuji-assets/dist"
+</code></pre>
+<h3 id="scripts"><a class="header" href="#scripts"><code>[scripts]</code></a></h3>
+<p>Where the community scripts registry is fetched from. Point it elsewhere to use your own registry instead.</p>
+<pre><code class="language-toml">[scripts]
+fetch_url = "https://raw.githubusercontent.com/omikuji-launcher/omikuji-scripts/master"
+</code></pre>
+<h3 id="components"><a class="header" href="#components"><code>[components]</code></a></h3>
+<p>Download URLs for the runtime tools (<code>umu</code>, <code>hpatchz</code>, <code>legendary</code>, <code>gogdl</code>, <code>nile</code>, <code>EGL dummy</code>). They’re fetched when first needed, like a store login. <code>umu</code> is never fetched on its own, it’ll always prompt.</p>
+<pre><code class="language-toml">[components]
+umu_run = "https://api.github.com/repos/Open-Wine-Components/umu-launcher/releases/latest"
+hpatchz = "https://api.github.com/repos/sisong/HDiffPatch/releases/latest"
+legendary = "https://api.github.com/repos/derrod/legendary/releases/latest"
+gogdl = "https://api.github.com/repos/Heroic-Games-Launcher/heroic-gogdl/releases/latest"
+nile = "https://api.github.com/repos/imLinguin/nile/releases/latest"
+egl_dummy = "https://raw.githubusercontent.com/omikuji-launcher/omikuji-assets/main/runtime/epic/EpicGamesLauncher.exe"
+</code></pre>
+<h3 id="steam-2"><a class="header" href="#steam-2"><code>[steam]</code></a></h3>
+<pre><code class="language-toml">[steam]
+api_key = ""
+install_dirs = [""]
+</code></pre>
+<p>Optional Steam Web API key (<a href="https://steamcommunity.com/dev/apikey">get one here</a>). Without it, Steam library listing still works (read locally from ACF files), only remote playtime sync is off.</p>
+<p><code>install_dirs</code> points omikuji at Steam installations outside the checked locations (<code>~/.steam</code>, <code>~/.local/share/Steam</code>, the Flatpak and Snap paths, <code>/usr/share/steam</code>), for example <code>install_dirs = ["/mnt/games/Steam"]</code>. Entries are read before the built-in locations and in the order given, so they also decide which install is used when more than one exists, and they cover library listing, Proton detection and compatibility tool links. Library folders on other drives are read from <code>libraryfolders.vdf</code> and do not need listing here.</p>
+<h3 id="media"><a class="header" href="#media"><code>[media]</code></a></h3>
+<pre><code class="language-toml">[media]
+sgdb_api_key = ""
+</code></pre>
+<p>Optional <a href="https://www.steamgriddb.com/profile/preferences/api">SteamGridDB</a> API key used to fetch covers, banners and icons. If empty it uses the built-in key.</p>
+<h3 id="github"><a class="header" href="#github"><code>[github]</code></a></h3>
+<pre><code class="language-toml">[github]
+token = ""
+</code></pre>
+<p>Optional GitHub <a href="https://github.com/settings/tokens">personal access token</a> (pat pat~). Without one, GitHub allows 60 API requests an hour, which update checks can run out of (if you like, spam open the app 60 times or something). With one the limit is 5000.</p>
+<p>The Steam, SteamGridDB and GitHub keys can also be set from <code>Settings -&gt; App -&gt; API keys</code>.</p>
+<h2 id="apptoml"><a class="header" href="#apptoml"><code>app.toml</code></a></h2>
+<p>UI preferences and app behaviour live in <code>app.toml</code>, next to <code>settings.toml</code>: categories, nav rail, tab visibility, zoom, bandwidth limit, threads, etc. Almost all of it is set through the app, and the file is live-watched, so edits apply without a restart.</p>
+<h2 id="themetoml"><a class="header" href="#themetoml"><code>theme.toml</code></a></h2>
+<p>Colors, fonts, radii and the system color/font toggles.</p>
+<h2 id="componentstoml"><a class="header" href="#componentstoml"><code>components.toml</code></a></h2>
+<p>file that holds all the runners and layers sources. Plus, layers’ state (active)</p>
+<p>example one:</p>
+<pre><code class="language-toml">[[runners]]
+name = "Proton-Spritz"
+kind = "proton"
+api_url = "https://api.github.com/repos/NelloKudo/proton-cachyos/releases"
+desc = ""
+asset_priority = []
+require_asset_match = false
+
+[[runners]]
+name = "Proton-GE"
+kind = "proton"
+api_url = "https://api.github.com/repos/GloriousEggroll/proton-ge-custom/releases"
+desc = ""
+asset_priority = []
+require_asset_match = false
+
+[[runners]]
+name = "Dawn Winery Proton"
+kind = "proton"
+api_url = "https://dawn.wine/api/v1/repos/dawn-winery/dwproton/releases"
+desc = ""
+asset_priority = []
+require_asset_match = false
+
+[[runners]]
+name = "Proton-Cachyos"
+kind = "proton"
+api_url = "https://api.github.com/repos/CachyOS/proton-cachyos/releases"
+desc = ""
+asset_priority = ["_v3"]
+require_asset_match = false
+
+[[runners]]
+name = "Wine-Spritz"
+kind = "wine"
+api_url = "https://api.github.com/repos/NelloKudo/spritz-wine/releases"
+desc = ""
+asset_priority = []
+require_asset_match = false
+
+[[runners]]
+name = "Wine-Staging"
+kind = "wine"
+api_url = "https://api.github.com/repos/Kron4ek/Wine-Builds/releases"
+desc = ""
+asset_priority = ["staging-amd64-wow64.tar"]
+require_asset_match = true
+
+[[layers]]
+name = "DXVK"
+kind = "dxvk"
+api_url = "https://api.github.com/repos/doitsujin/dxvk/releases"
+desc = ""
+asset_priority = []
+require_asset_match = false
+prefix_install_version = "dxvk-3.0.2"
+
+[[layers]]
+name = "VKD3D-Proton"
+kind = "vkd3d"
+api_url = "https://api.github.com/repos/HansKristian-Work/vkd3d-proton/releases"
+desc = ""
+asset_priority = []
+require_asset_match = false
+prefix_install_version = ""
+
+[[layers]]
+name = "DXVK-NVAPI"
+kind = "dxvk_nvapi"
+api_url = "https://api.github.com/repos/jp7677/dxvk-nvapi/releases"
+desc = ""
+asset_priority = []
+require_asset_match = false
+prefix_install_version = ""
+</code></pre>
+<p><code>prefix_install_version</code> is the layer version installed into every prefix omikuji creates, set from <code>Settings -&gt; Components</code>. Empty installs nothing.</p>
+<h2 id="defaultstoml"><a class="header" href="#defaultstoml"><code>defaults.toml</code></a></h2>
+<p>file that holds the global defaults for games (<code>Settings -&gt; Defaults</code>).</p>
+<p>example:</p>
+<pre><code class="language-toml">[wine]
+version = "Proton-Cachyos-Latest"
+prefix = "${prefixes_path}/PrefixGE"
+esync = true
+fsync = true
+ntsync = true
+vkd3d = false
+dxvk_nvapi = false
+battleye = false
+
+[launch.env]
+PROTON_USE_NTSYNC = "1"
+ENABLE_VKSUMI = "1"
+VKMIRU = "1"
+OBS_VKCAPTURE = "1"
+
+[graphics]
+gpu = "00000000-0300-0000-0000-000000000000"
+
+[graphics.gamescope]
+
+[system]
+gamemode = false
+cpu_limit = 0
+</code></pre>
+<div style="break-before: page; page-break-before: always;"></div>
+<p>This is just for fun. i was bored when i wrote it ok? also its cute.</p>
+<h1 id="little-big-launcher"><a class="header" href="#little-big-launcher">Little Big Launcher</a></h1>
+<p>Oh, hello there. Are you lost? Don’t you fret.</p>
+<p>Come take a little tour through this page, silly and unimportant to the cold, indifferent universe as it may be, and I shall guide you through your very first steps. Together we’ll coax one humble game into running. Today’s brave volunteer is a noble title named <code>WizardGoose.exe</code>, though whatever game you happen to have will do just as nicely.</p>
+<h2 id="a-home-for-your-game"><a class="header" href="#a-home-for-your-game">A home for your game</a></h2>
+<p>Up in the top right of your little, adorable application window, there’s a very calm <code>+</code> button. Give it a gentle press, and a window titled <strong>New Game</strong> drifts open.</p>
+<p>This is where your game introduces itself:</p>
+<p>- A <strong>Name</strong>, so it has something to be called. Ours shall be “Wizard Goose”.</p>
+<p>- A <strong>Runner</strong>, which is <em>how</em> it should run. Our goose is a Windows creature, so we leave it on <strong>Wine</strong>. A native Linux creature would prefer Native, a Steam import would prefer Steam, but those are tales for another day.</p>
+<p>A name is all it truly needs to exist. The rest is just kindness.</p>
+<h2 id="dressing-it-up"><a class="header" href="#dressing-it-up">Dressing it up</a></h2>
+<p>Wander over to the <strong>Runner</strong> tab. Here live the knobs that teach a Windows game how to behave on Linux.</p>
+<p>You needn’t touch most of them. Three deserve a glance:</p>
+<p>- The <strong>Path</strong> to its <code>.exe</code>, the little file that actually starts the thing. Browse to wherever it lives on your disk.</p>
+<p>- <strong>Version</strong>: the wine or proton build it runs on. Choose one from the list. If the list is bare, slip into Settings and install a runner first, then come back.</p>
+<p>- <strong>Prefix</strong>: the little fake <code>C:</code> drive your game will call home. Leave it empty and omikuji quietly conjures a fresh one just for this game, which is exactly what you want.</p>
+<p>Should your goose demand finer graphics, the <strong>Translation Layers</strong> section holds toggles like DXVK and VKD3D. Flick them on if it asks. Every last knob in here is catalogued, calmly and exhaustively, over in <a href="#game-settings">Game Settings</a>. For now, we keep things simple.</p>
+<h2 id="the-first-flight"><a class="header" href="#the-first-flight">The first flight</a></h2>
+<p>At the top wait two buttons. <strong>Create</strong> tucks the game safely into your library. <strong>Create &amp; Play</strong> does the same, then sets it flying at once.</p>
+<p>Press <strong>Create &amp; Play</strong>.</p>
+<p>And off it goes. Your goose takes wing. You did it.</p>
+<p>Now go, back into the cold and indifferent universe, a little less lost than you were. Your library is right over there whenever you want it, and every game you bring home gets its own quiet little corner.</p>
+<h2 id="but-but-what-if-a-third-world-eldritch-being-offers-me-games"><a class="header" href="#but-but-what-if-a-third-world-eldritch-being-offers-me-games">But… but what if a third-world eldritch being offers me games…?</a></h2>
+<p>Oh… little summer dear. Don’t you just worry. Look at your left, what do you see? Exactly. Four, cosmological creatures waiting for your interest. Let’s try the first one. Click.</p>
+<p>- <strong>Steam</strong>: A religion, someone would say. It just shows you, doesn’t it? A tiny, colored <code>+</code> awaits on each contemporary art. Click it. And it’ll come home.</p>
+<p>- <strong>Epic Games</strong>: Loved by its generosity. Same as before, however, now you’ll have to make your first choice. The installation path. Where do you want to keep the bloody membrane of this one? Choose carefully. Then, a prefix, just leave it empty. A runner. Of course. Once you made your life-bearing decisions, don’t worry yet, it’s gonna take just a moment. Click gently on the button at the bottom right, ‘Install’. You won’t believe what will happen.</p>
+<p>- <strong>GOG</strong>: I’m not gonna explain this one, you’re grown enough. You already know how to do it.</p>
+<p>- <strong>Gachas</strong>: Oh dear. Now some more paths belie in front of us. But stay calm. Let your inner self tell you where do you feel the most and what voices you’re hearing.</p>
+<h2 id="what-is-this"><a class="header" href="#what-is-this">What is this…?</a></h2>
+<p><label class="checkbox-label"><input class="checkbox-img" type="checkbox"><img src="user/ss/8.png" alt="cxt"><span class="img-wrapper"><img src="user/ss/8.png" alt="cxt"></span></label></p>
+<p>My, my. This is, in plain terms, a context menu. See? It’s very simple to understand. But let’s talk abotu some distinctive choices.</p>
+<p>- <strong>Check for updates</strong>: This works for GOG and Epic Games. It’s self explanatory, isn’t it?</p>
+<p>- <strong>Uninstall (Epic Games)</strong>: Oh, this is <em><code>unique</code></em>. This, will help you delete a silly, naughty creature from your library and your disk. It’s important to do this for this type of creatures, because they need extra implicit steps that sometimes, our life, won’t ever tell us.</p>
+<p>- <strong>Repair</strong>: This… this one is healing a wound that sometimes life scars us with. This one, is <em><code>unique</code></em> too. It only applies on creatures from a very specific company.</p>
+<h2 id="is-is-it-infecting-my-digital-life"><a class="header" href="#is-is-it-infecting-my-digital-life">Is… is it infecting my digital life?</a></h2>
+<p><label class="checkbox-label"><input class="checkbox-img" type="checkbox"><img src="user/ss/9.png" alt="9"><span class="img-wrapper"><img src="user/ss/9.png" alt="9"></span></label></p>
+<p>Of course not, adorable creature. This one, helps you out when sometimes reaching for something important feels to heavy so you need something lighter to assist you.</p>
+<p>See?</p>
+<p><label class="checkbox-label"><input class="checkbox-img" type="checkbox"><img src="user/ss/10.png" alt="10"><span class="img-wrapper"><img src="user/ss/10.png" alt="10"></span></label></p>
+<p>Very minimal.</p>
+<div style="break-before: page; page-break-before: always;"></div>
+<h1 id="overview"><a class="header" href="#overview">Overview</a></h1>
+<p>Omikuji is two crates and a QML frontend.</p>
+<ul>
+<li><code>crates/omikuji-core</code> is the backend. Pure Rust, no Qt. Game library, runners, prefixes, downloaders, per-publisher install logic. If it doesn’t touch the UI, it lives here.</li>
+<li><code>crates/omikuji</code> is the app: <code>main.rs</code>, the cxx-qt bridges in <code>src/bridge/</code>, and the QML in <code>qml/</code>.</li>
+</ul>
+<p>The split is enforced. <code>omikuji-core</code> never imports Qt, and QML never calls core directly. Everything crosses through a bridge object.</p>
+<h2 id="building"><a class="header" href="#building">Building</a></h2>
+<pre><code class="language-sh">cargo build -p omikuji
+</code></pre>
+<p>cxx-qt regenerates C++ glue on every build, so it isn’t fast. The QML is compiled into the binary as a Qt resource, so editing a <code>.qml</code> (or adding one) needs a rebuild to show up.</p>
+<p>Syntax-check QML without a full build:</p>
+<pre><code class="language-sh">qmllint qml/components/SomeFile.qml
+</code></pre>
+<p><code>qmllint</code> only sees syntax. It doesn’t know the types a bridge exposes, so it flags every bridge call as unknown.</p>
+<h2 id="shape-of-a-change"><a class="header" href="#shape-of-a-change">Shape of a change</a></h2>
+<p>A typical feature touches three layers: something in <code>omikuji-core</code>, a bridge in <code>src/bridge/</code> to expose it, and the QML that calls it. <a href="#adding-things">Adding things</a> covers the common cases.</p>
+<div style="break-before: page; page-break-before: always;"></div>
+<h1 id="the-cxx-qt-bridge"><a class="header" href="#the-cxx-qt-bridge">The cxx-qt bridge</a></h1>
+<p>A bridge is a QObject whose state and methods live in Rust. QML instantiates it, reads its properties, calls its methods, and reacts to its signals. Each bridge is one file in <code>crates/omikuji/src/bridge/</code>.</p>
+<h2 id="anatomy"><a class="header" href="#anatomy">Anatomy</a></h2>
+<p>A bridge has three parts in the same file: the bridge module, the Rust state struct, and the impl.</p>
+<pre class="playground"><code class="language-rust"><span class="boring">#![allow(unused)]
+</span><span class="boring">fn main() {
+</span>#[cxx_qt::bridge]
+pub mod qobject {
+    extern "RustQt" {
+        #[qobject]
+        #[qml_element]
+        #[qproperty(i32, count)]
+        type Counter = super::CounterRust;
+    }
+
+    unsafe extern "RustQt" {
+        #[qinvokable]
+        fn increment(self: Pin&lt;&amp;mut Counter&gt;);
+    }
+}
+
+pub struct CounterRust {
+    pub count: i32,
+}
+
+impl Default for CounterRust {
+    fn default() -&gt; Self {
+        Self { count: 0 }
+    }
+}
+
+impl qobject::Counter {
+    fn increment(mut self: Pin&lt;&amp;mut Self&gt;) {
+        let next = self.count + 1;
+        self.as_mut().set_count(next);
+    }
+}
+<span class="boring">}</span></code></pre>
+<ul>
+<li><code>#[qobject]</code> + <code>#[qml_element]</code> declare the QObject and make it instantiable from QML.</li>
+<li><code>type Counter = super::CounterRust;</code> ties the QObject to the plain Rust struct that holds its state.</li>
+<li>The first <code>extern "RustQt"</code> block declares properties. The <code>unsafe extern "RustQt"</code> block declares signals and invokables.</li>
+<li><code>impl qobject::Counter</code> holds the method bodies.</li>
+</ul>
+<h2 id="wiring-it-up"><a class="header" href="#wiring-it-up">Wiring it up</a></h2>
+<p><code>build.rs</code> has two lists. A new handwritten bridge <code>.rs</code> goes in the <code>kushi::stage_files([...])</code> list, a new <code>.qml</code> goes in <code>qml_files([...])</code>.</p>
+<pre class="playground"><code class="language-rust"><span class="boring">#![allow(unused)]
+</span><span class="boring">fn main() {
+</span>let staged = kushi::stage_files(
+    [
+        "src/bridge/counter.rs",
+        // ...
+    ],
+    &amp;out_dir,
+);
+<span class="boring">}</span></code></pre>
+<p>The staging copies each file into <code>OUT_DIR</code> before handing it to cxx-qt: cxx-qt-build accepts only one directory per QML module (<a href="https://bugreports.qt.io/browse/QTBUG-93443">QTBUG-93443</a>), and the generated bridges already live there. rustc compiles the originals in <code>src/bridge/</code> as normal modules; the copies only feed cxx-qt’s parser.</p>
+<p>Forgetting to register a new <code>.qml</code> is the usual trip: use <code>MyWidget {}</code> somewhere and you get “MyWidget is not a type” at runtime, with no compile error and nothing from <code>qmllint</code>. Add the file to <code>qml_files</code> and rebuild.</p>
+<p>Once registered, QML imports the module and instantiates the type:</p>
+<pre><code class="language-qml">import omikuji 1.0
+
+Counter { id: counter }
+</code></pre>
+<p>The module name is set in <code>build.rs</code> with <code>QmlModule::new("omikuji")</code>.</p>
+<h2 id="properties-signals-invokables"><a class="header" href="#properties-signals-invokables">Properties, signals, invokables</a></h2>
+<p><strong>Properties.</strong> <code>#[qproperty(T, name)]</code> generates a getter, a setter (<code>set_name</code>), and a <code>name_changed</code> signal. QML binds to the property and re-evaluates when the signal fires. <code>cxx_name</code> sets the name QML sees:</p>
+<pre class="playground"><code class="language-rust"><span class="boring">#![allow(unused)]
+</span><span class="boring">fn main() {
+</span>#[qproperty(bool, is_logged_in, cxx_name = "isLoggedIn")]
+<span class="boring">}</span></code></pre>
+<p>Rust calls it <code>is_logged_in</code>, QML sees <code>isLoggedIn</code>. Without <code>cxx_name</code>, the Rust name is used as-is.</p>
+<p><strong>Signals.</strong> Declared with <code>#[qsignal]</code> in an <code>unsafe extern "RustQt"</code> block. You emit one by calling it on <code>self</code>. QML listens with <code>onNameChanged</code> handlers or a <code>Connections</code> block.</p>
+<p><strong>Invokables.</strong> <code>#[qinvokable]</code> exposes a method to QML. Invokables are <em>not</em> auto-camelCased the way properties are: without <code>cxx_name</code>, QML calls the snake_case Rust name.</p>
+<pre class="playground"><code class="language-rust"><span class="boring">#![allow(unused)]
+</span><span class="boring">fn main() {
+</span>#[qinvokable]
+fn get_login_url(self: &amp;Counter) -&gt; QString;   // QML: counter.get_login_url()
+
+#[qinvokable]
+#[cxx_name = "installAll"]
+fn install_all(self: Pin&lt;&amp;mut Counter&gt;);        // QML: counter.installAll()
+<span class="boring">}</span></code></pre>
+<p>A property is <code>isLoggedIn</code> but a plain invokable next to it stays <code>get_login_url</code>. If you want camelCase on an invokable, give it a <code>cxx_name</code>.</p>
+<h2 id="reading-and-writing-state"><a class="header" href="#reading-and-writing-state">Reading and writing state</a></h2>
+<p>Methods that read take <code>&amp;self</code>, methods that mutate take <code>Pin&lt;&amp;mut Self&gt;</code>. The struct fields are reachable directly, and there are helpers for the rest:</p>
+<pre class="playground"><code class="language-rust"><span class="boring">#![allow(unused)]
+</span><span class="boring">fn main() {
+</span>fn example(mut self: Pin&lt;&amp;mut Self&gt;) {
+    let current = self.count;                       // read a field directly
+    self.as_mut().set_count(current + 1);           // property setter, fires count_changed
+    self.as_mut().rust_mut().get_mut().count = 0;   // write the field directly, no signal
+}
+<span class="boring">}</span></code></pre>
+<p>Reach for <code>set_*</code> when QML needs to react to the change. Use <code>rust_mut().get_mut()</code> for fields that aren’t properties, or for batch edits that fire one signal at the end. <code>self.rust()</code> returns the whole struct. <code>self.as_mut()</code> reborrows the pin for chaining further calls.</p>
+<h2 id="the-paperwork"><a class="header" href="#the-paperwork">The paperwork</a></h2>
+<p>Adding one user-visible value is more steps than it looks. A property that persists needs a field on the Rust struct, the <code>#[qproperty]</code> line, an entry wherever the struct is built (<code>Default</code>, or a <code>from_settings</code>), and usually an invokable that sets the value and writes it to disk. Settings also mirror into a core struct, so the same field name shows up in the core type, the bridge struct, and two or three conversion functions.</p>
+<p>That repetition is handled two ways. For settings and the download model, the whole mirror is generated from a declaration; see <a href="#generated-bridges">Generated bridges</a>. In the handwritten bridges, <code>macro_rules!</code> does the same job in-file: <code>defaults_fields!</code> and <code>game_fields!</code> build whole families of getters and setters from a single field table. The rule of thumb: when the only thing that changes between copies is a name (a field, a type, a signal), that is generation’s job, not copy-paste. <a href="#adding-things">Adding things</a> has the full add-a-setting walkthrough.</p>
+<h2 id="threading"><a class="header" href="#threading">Threading</a></h2>
+<p>A bridge object lives on the Qt thread and can only be touched there. To update it from other work, grab a handle first, move it into the work, then queue a closure back onto the Qt thread:</p>
+<pre class="playground"><code class="language-rust"><span class="boring">#![allow(unused)]
+</span><span class="boring">fn main() {
+</span>fn refresh(mut self: Pin&lt;&amp;mut Self&gt;) {
+    let handle = self.as_mut().qt_thread();
+    tokio::spawn(async move {
+        let value = fetch_something().await;
+        let _ = handle.queue(move |mut obj: Pin&lt;&amp;mut qobject::Counter&gt;| {
+            obj.as_mut().set_count(value);
+        });
+    });
+}
+<span class="boring">}</span></code></pre>
+<p><code>qt_thread()</code> needs <code>impl cxx_qt::Threading for Counter {}</code> in the bridge module. The closure given to <code>queue</code> runs back on the Qt thread with a fresh <code>Pin&lt;&amp;mut&gt;</code> to the object, which is the only place <code>set_*</code> is safe to call.</p>
+<h2 id="blocking-on-async"><a class="header" href="#blocking-on-async">Blocking on async</a></h2>
+<p><code>main</code> is <code>#[tokio::main]</code>, so invokable bodies run inside the runtime, and calling <code>block_on</code> there panics with “cannot start a runtime from within a runtime”. When you need a result synchronously, run the work on a separate OS thread with its own runtime:</p>
+<pre class="playground"><code class="language-rust"><span class="boring">#![allow(unused)]
+</span><span class="boring">fn main() {
+</span>std::thread::spawn(move || {
+    let rt = tokio::runtime::Builder::new_current_thread()
+        .enable_all()
+        .build()
+        .unwrap();
+    rt.block_on(async {
+        // ...
+    });
+});
+<span class="boring">}</span></code></pre>
+<h2 id="binding-bridges-into-delegates"><a class="header" href="#binding-bridges-into-delegates">Binding bridges into delegates</a></h2>
+<p>Inside a QML <code>Component</code> (a <code>Repeater</code>/<code>ListView</code> delegate, a <code>Loader</code> source), a binding like <code>model: gameModel</code> resolves the right-hand <code>gameModel</code> to a property on the delegate itself, which is null, not the outer <code>id</code>. The fix used throughout <code>Main.qml</code> is a <code>*Ref</code> alias on the root:</p>
+<pre><code class="language-qml">readonly property var gameModelRef: gameModel
+
+// inside a delegate:
+SomeItem {
+    model: root.gameModelRef
+}
+</code></pre>
+<p>Bind bridges into delegates through these aliases, never by the bare same name.</p>
+<h2 id="list-models"><a class="header" href="#list-models">List models</a></h2>
+<p>A bridge that backs a QML list (the library grid, the stores, downloads) is a <code>QAbstractListModel</code>. It adds <code>#[base = QAbstractListModel]</code> and overrides three methods:</p>
+<pre class="playground"><code class="language-rust"><span class="boring">#![allow(unused)]
+</span><span class="boring">fn main() {
+</span>extern "RustQt" {
+    #[qobject]
+    #[qml_element]
+    #[base = QAbstractListModel]
+    type GameList = super::GameListRust;
+}
+
+unsafe extern "RustQt" {
+    #[cxx_name = "rowCount"]
+    #[cxx_override]
+    fn row_count(self: &amp;GameList, parent: &amp;QModelIndex) -&gt; i32;
+
+    #[cxx_override]
+    fn data(self: &amp;GameList, index: &amp;QModelIndex, role: i32) -&gt; QVariant;
+
+    #[cxx_name = "roleNames"]
+    #[cxx_override]
+    fn role_names(self: &amp;GameList) -&gt; QHash_i32_QByteArray;
+}
+<span class="boring">}</span></code></pre>
+<p>Roles are an enum, and <code>role_names</code> maps each to the name QML reads (<code>model.title</code>, <code>model.banner</code>, …):</p>
+<pre class="playground"><code class="language-rust"><span class="boring">#![allow(unused)]
+</span><span class="boring">fn main() {
+</span>enum Role {
+    Title = 0,
+    Banner = 1,
+}
+
+// role_names:
+roles.insert_clone(&amp;(Role::Title as i32), &amp;QByteArray::from("title"));
+
+// data:
+match role {
+    r if r == Role::Title as i32 =&gt; QVariant::from(&amp;QString::from(&amp;item.title)),
+    _ =&gt; QVariant::default(),
+}
+<span class="boring">}</span></code></pre>
+<p>Mutating the backing data has to be wrapped in the inherited model signals or QML won’t update. A full swap uses reset:</p>
+<pre class="playground"><code class="language-rust"><span class="boring">#![allow(unused)]
+</span><span class="boring">fn main() {
+</span>self.as_mut().begin_reset_model();
+self.as_mut().rust_mut().get_mut().items = new_items;
+self.as_mut().end_reset_model();
+<span class="boring">}</span></code></pre>
+<p>For finer changes there’s <code>begin_insert_rows(&amp;QModelIndex::default(), row, row)</code> / <code>end_insert_rows</code>, and <code>data_changed(&amp;index, &amp;index, &amp;roles)</code> to repaint one row. These inherited methods (<code>begin_reset_model</code>, <code>begin_insert_rows</code>, <code>data_changed</code>, <code>model_index</code>, …) are declared with <code>#[inherit]</code> in their own <code>unsafe extern "RustQt"</code> block before use. When the data comes from async work, run the fetch off-thread and do the reset inside <code>qt_thread().queue(...)</code>.</p>
+<div style="break-before: page; page-break-before: always;"></div>
+<h1 id="generated-bridges"><a class="header" href="#generated-bridges">Generated bridges</a></h1>
+<p>Two bridges are not written by hand: <code>AppSettingsBridge</code> and <code>DownloadModel</code>. Their bridge modules are generated by <a href="https://github.com/reakjra/kushi">kushi</a> from declarations in <code>crates/omikuji/build.rs</code> and written into <code>OUT_DIR</code> at build time. The declarations list every property, role, signal, and invokable; changing the bridge means changing the declaration.</p>
+<h2 id="the-two-halves"><a class="header" href="#the-two-halves">The two halves</a></h2>
+<p>Each generated bridge has a handwritten half in <code>src/bridge/</code> that pulls the generated module in and implements everything with logic in it:</p>
+<pre class="playground"><code class="language-rust"><span class="boring">#![allow(unused)]
+</span><span class="boring">fn main() {
+</span>include!(concat!(env!("OUT_DIR"), "/app_settings_bridge.rs"));
+<span class="boring">}</span></code></pre>
+<ul>
+<li><code>src/bridge/app_settings.rs</code>: the <code>persist</code> implementation (the watcher suppress window), the custom apply bodies (<code>apply_ui_scale</code>, <code>apply_card_flow</code>, …), the reload hook, the file watcher, and the misc invokables (fonts, icons, color overrides).</li>
+<li><code>src/bridge/download_model.rs</code>: the custom <code>Default</code> (counts via <code>recompute</code>), the enqueue/pause/resume invokable bodies, <code>drain_events</code>, and the <code>role_*</code> helpers behind computed roles (status label, byte casts).</li>
+</ul>
+<p>The generated half calls into the handwritten one where the declaration says so: <code>.prop_custom_apply</code> declares an invokable without generating a body, <code>.role_fn</code> points a role at a function, <code>.custom_invokable</code> declares any signature. A missing implementation is a compile error.</p>
+<h2 id="rules"><a class="header" href="#rules">Rules</a></h2>
+<ul>
+<li>Generated files live in <code>OUT_DIR</code> and are rewritten every build. Never edit them; edit the declaration or the handwritten half. The current output is inspectable at <code>target/debug/build/omikuji-*/out/</code>.</li>
+<li>The strings passed to the builders are QML API. Property and role names come out camelCased (<code>show_hidden</code> becomes <code>showHidden</code>). Signatures passed to <code>qsignal_raw</code> and <code>custom_invokable_raw</code> are exposed under their literal snake_case names, which is what the existing QML calls.</li>
+</ul>
+<div style="break-before: page; page-break-before: always;"></div>
+<h1 id="adding-things"><a class="header" href="#adding-things">Adding things</a></h1>
+<p>Three common changes, start to finish. Each builds on <a href="#the-cxx-qt-bridge">The cxx-qt bridge</a>.</p>
+<h2 id="a-setting"><a class="header" href="#a-setting">A setting</a></h2>
+<p>A setting is a value in <code>app.toml</code> that QML reads and writes live. The bridge for it is generated by <a href="https://github.com/reakjra/kushi">kushi</a> from a declaration in <code>crates/omikuji/build.rs</code>. For a new bool <code>show_clock</code>:</p>
+<ol>
+<li>
+<p>Add the field to the core struct in <code>omikuji-core/src/app_settings.rs</code> (the right section, e.g. <code>DisplaySettings</code>) and to that section’s <code>Default</code>.</p>
+</li>
+<li>
+<p>Declare it in the <code>ObjectBridge</code> builder in <code>crates/omikuji/build.rs</code>, next to the other props:</p>
+</li>
+</ol>
+<pre class="playground"><code class="language-rust"><span class="boring">#![allow(unused)]
+</span><span class="boring">fn main() {
+</span>.prop_at("show_clock", kushi::Kind::Bool, "display.show_clock")
+<span class="boring">}</span></code></pre>
+<p>The last argument is the field’s path inside <code>AppSettings</code>. The generated names derive from the first: property <code>showClock</code>, invokable <code>applyShowClock</code>.</p>
+<ol start="3">
+<li>In QML, read <code>appSettings.showClock</code> and write through <code>appSettings.applyShowClock(value)</code>.</li>
+</ol>
+<p>The property, the apply invokable, persistence, and hot reload are all generated. When the setter needs logic (clamping, a side effect, a signal), declare it with <code>.prop_custom_apply(...)</code> instead and write <code>apply_show_clock</code> by hand in <code>src/bridge/app_settings.rs</code>; <code>apply_ui_scale</code> and <code>apply_discord_rpc</code> are the existing examples. <code>.prop_readonly(...)</code> declares a property with no setter. List-shaped settings that cross as JSON use <code>.json_accessor(...)</code>; <code>categories</code> is the model.</p>
+<h2 id="a-per-game-setting"><a class="header" href="#a-per-game-setting">A per-game setting</a></h2>
+<p>Per-game config (the fields in <code>GameSettingsPage</code>: wine version, env, launch options) lives on the <code>Game</code> struct in <code>library.toml</code>, not <code>app.toml</code>, and it doesn’t use properties: the whole game config crosses to QML as one string-keyed map, so a new field is one row in a table.</p>
+<ol>
+<li>
+<p>Add the field to the right struct on <code>Game</code> in <code>omikuji-core/src/library/mod.rs</code> (<code>WineConfig</code>, <code>LaunchConfig</code>, …), with a serde default.</p>
+</li>
+<li>
+<p>Register it in the <code>game_fields!</code> table in <code>crates/omikuji/src/bridge/game_model.rs</code>:</p>
+</li>
+</ol>
+<pre class="playground"><code class="language-rust"><span class="boring">#![allow(unused)]
+</span><span class="boring">fn main() {
+</span>"wine.my_flag" =&gt; bool, wine.my_flag,
+<span class="boring">}</span></code></pre>
+<p>That row wires both directions: reading the field into the config map and writing it back from QML. The kind tag picks the conversion (<code>str</code>, <code>path</code>, <code>bool</code>, <code>int</code>, <code>json</code> for maps and vecs, <code>args</code> for launch args). Add <code>readonly</code> after the kind for a read-only field.</p>
+<ol start="3">
+<li>In the settings tab QML (<code>TabRunnerOptions</code>, <code>TabSystem</code>, …), add the control. Read the value from <code>config["wine.my_flag"]</code> and write changes through the page’s <code>updateField("wine.my_flag", value)</code>, which updates the draft and refreshes <code>config</code>.</li>
+</ol>
+<h2 id="a-runtime-tool"><a class="header" href="#a-runtime-tool">A runtime tool</a></h2>
+<p>Runtime tools (umu, legendary, gogdl, …) are fetched by the component system. To add one:</p>
+<ol>
+<li>
+<p>Add a variant to <code>SettingsKey</code> in <code>omikuji-core/src/components/spec.rs</code>.</p>
+</li>
+<li>
+<p>Add the download URL to <code>ComponentsSettings</code> in <code>omikuji-core/src/settings.rs</code> and its <code>Default</code>. These are release-latest API URLs (GitHub, Codeberg) or a direct URL.</p>
+</li>
+<li>
+<p>Map the key to the URL in <code>url_for</code> in <code>omikuji-core/src/components/mod.rs</code>.</p>
+</li>
+<li>
+<p>Add the <code>ComponentSpec</code> in <code>omikuji-core/src/components/specs.rs</code>:</p>
+</li>
+</ol>
+<pre class="playground"><code class="language-rust"><span class="boring">#![allow(unused)]
+</span><span class="boring">fn main() {
+</span>ComponentSpec {
+    name: "mytool",
+    source: Source::GithubRelease { asset_matcher: |n| n.ends_with(".tar.gz") },
+    extract: ExtractStrategy::TarGz { inner_path: "mytool" },
+    dest: "mytool",
+    settings_key: SettingsKey::MyTool,
+    system_probe: None,
+},
+<span class="boring">}</span></code></pre>
+<ol start="5">
+<li>
+<p>Add a <code>components::ensure(...)</code> call at the point the tool becomes necessary (a store login, a game install). Nothing is fetched at boot. <code>epic_tools</code>, <code>gog_tools</code> and <code>gacha_tools</code> in <code>components/mod.rs</code> are the existing examples.</p>
+</li>
+<li>
+<p>Set <code>system_probe</code> if the tool is also packaged by distros. It takes a resolver returning the path of a system copy, and a hit reports the component as present so nothing is downloaded. <code>umu-run</code> uses <code>launch::umu_system_path</code> for this.</p>
+</li>
+</ol>
+<h2 id="a-dialog"><a class="header" href="#a-dialog">A dialog</a></h2>
+<p>Dialogs are built on <code>DialogCard</code>, which owns the backdrop, dim, click-outside, Esc, shadow, and scrolling. A dialog is a config of its slots.</p>
+<ol>
+<li>Create <code>MyDialog.qml</code> in the folder of the feature it belongs to, e.g. <code>qml/components/prefixes/</code>. <code>qml/components/dialogs/</code> only holds the shared dialog building blocks:</li>
+</ol>
+<pre><code class="language-qml">import QtQuick
+import omikuji 1.0
+
+DialogCard {
+    id: root
+    title: "Do the thing?"
+    maxWidth: 480
+
+    body: Column {
+        spacing: Theme.space.md
+        Text { text: "..."; color: Theme.text }
+    }
+
+    actions: Row {
+        spacing: Theme.space.sm
+        M3Button { text: "Cancel"; variant: "text"; onClicked: root.close() }
+        M3Button { text: "Confirm"; variant: "tonal"; onClicked: { root.close() } }
+    }
+
+    onCloseRequested: close()
+}
+</code></pre>
+<p>Every type in the app resolves through <code>import omikuji 1.0</code>, so there are no relative folder imports. <code>build.rs</code> picks up any <code>.qml</code> file under <code>qml/</code> on its own.</p>
+<ol start="2">
+<li>Instantiate it once where it’s used (a page, or <code>Main.qml</code>), give it an <code>id</code>, and call <code>.open()</code> to show it.</li>
+</ol>
+<p>The slots take a <code>Component</code>, but a plain element works directly. Don’t add your own backdrop or scrollbar, <code>DialogCard</code> owns those. For a fixed-height list dialog, set <code>fillHeight: true</code> and <code>scrollable: false</code>.</p>
+<div style="break-before: page; page-break-before: always;"></div>
+<h1 id="gacha-integrations"><a class="header" href="#gacha-integrations">Gacha integrations</a></h1>
+<p>Omikuji doesn’t know how to install any gacha game. Each publisher’s logic lives in a game module: a small Rust crate compiled to WebAssembly that Omikuji downloads together with the manifests and runs in a sandbox.</p>
+<p>A module answers questions about a game (how big the install is, whether there’s an update, which voice packs exist) and turns a job like “install” or “update to 4.0” into a plan. Omikuji runs the plan: downloads, hash checks, patching, extraction and moving files into place. The module never writes to the disk itself.</p>
+<p>A new game from a publisher that already has a module only needs a manifest. A new publisher needs a new module.</p>
+<p>The full API lives in the <a href="api/omikuji_module/index.html">module reference</a>.</p>
+<h2 id="layout"><a class="header" href="#layout">Layout</a></h2>
+<p>Modules and manifests live in <a href="https://github.com/omikuji-launcher/omikuji-assets">omikuji-assets</a>:</p>
+<ul>
+<li><code>gacha/&lt;game&gt;/manifest.toml</code> describes a game and names its module.</li>
+<li><code>modules/</code> is a cargo workspace with one crate per module plus <code>kit</code>, the helpers they share.</li>
+</ul>
+<p>Omikuji fetches every manifest from <code>[assets] fetch_url</code> and then <code>modules/&lt;name&gt;.wasm</code> for each module a manifest names.</p>
+<p>The contract is the <code>omikuji-module</code> crate in this repo. It holds the types both sides share and only changes with an Omikuji release (hopefully the least possible lmao).</p>
+<h3 id="the-manifest"><a class="header" href="#the-manifest">The manifest</a></h3>
+<pre><code class="language-toml">schema_version = 3
+id = "mygame"
+display_name = "My Game"
+
+publisher = "My Publisher"
+module = "mypublisher"
+exe = "MyGame.exe"
+data_folder = "MyGame_Data"
+
+[config]
+api = "https://api.mypublisher.example"
+voice_dir = "StreamingAssets/Audio"
+
+[options.dx12]
+label = "DirectX 12"
+args = ["-use-d3d12"]
+
+[editions.global]
+label = "Global"
+config.game_id = "abc123"
+
+[editions.china]
+label = "China"
+module = "mypublisher-cn"
+config = { game_id = "xyz789", api = "https://api.mypublisher.example.cn" }
+options.dx12 = false
+
+[editions.china.options.login]
+label = "Launcher check"
+required = true
+companion = { name = "mylogin", repo = "https://github.com/me/mylogin", exe = "mylogin.exe", when = "wrap" }
+
+[editions.china.actions.sign_out]
+label = { en = "Sign out", it = "Esci" }
+color = "error"
+companion = { name = "mylogin", repo = "https://github.com/me/mylogin", exe = "mylogin.exe", args = ["--sign-out"] }
+
+[editions.bilibili]
+extends = "china"
+label = "Bilibili"
+publisher = "Bilibili"
+config.channel = 2
+art.icon = "icon-bilibili.png"
+</code></pre>
+<p><code>id</code> is the name of the game’s folder. <code>id</code>, <code>display_name</code> and <code>app_id_prefix</code> belong to the game. Everything else belongs to the editions and a field at the top is the default for all of them.</p>
+<p>An edition can set any of these fields:</p>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th>field</th><th>what it does</th></tr>
+</thead>
+<tbody>
+<tr><td><code>label</code></td><td>name of the edition</td></tr>
+<tr><td><code>publisher</code></td><td>library category of the game</td></tr>
+<tr><td><code>module</code></td><td>the module that handles the edition</td></tr>
+<tr><td><code>exe</code></td><td>game executable relative to the game folder</td></tr>
+<tr><td><code>data_folder</code></td><td>data folder relative to the game folder</td></tr>
+<tr><td><code>uses_temp_dir</code></td><td><code>true</code> shows the temp folder in the install dialog</td></tr>
+<tr><td><code>runner</code></td><td>release link of the runner to recommend</td></tr>
+<tr><td><code>args</code>, <code>env</code></td><td>launch arguments and environment variables of a new library entry</td></tr>
+<tr><td><code>options</code></td><td>toggles, companions and anything else applied on top</td></tr>
+<tr><td><code>actions</code></td><td>extra buttons in the game’s context menu</td></tr>
+<tr><td><code>art</code></td><td>files next to the manifest to use for <code>grid</code>, <code>hero</code> or <code>icon</code> in the library</td></tr>
+<tr><td><code>background_edition</code></td><td>id of the edition to take the showcase background from</td></tr>
+<tr><td><code>news_edition</code></td><td>same for the news</td></tr>
+<tr><td><code>config</code></td><td>whatever the module reads with <code>game.config::&lt;T&gt;()</code></td></tr>
+</tbody>
+</table>
+</div>
+<p>This is how an edition gets its values:</p>
+<ul>
+<li>Tables like <code>config</code>, <code>env</code>, <code>options</code> and <code>actions</code> are merged key by key at any depth.</li>
+<li>Any other value replaces the inherited one. That includes lists like <code>args</code>.</li>
+<li><code>false</code> removes an inherited table, list, text or number.</li>
+<li><code>extends</code> starts from another edition instead of the top of the file. That edition has to come first.</li>
+</ul>
+<p>The <code>label</code> of an edition, option or action and the <code>description</code> of an option can be translated:</p>
+<pre><code class="language-toml">label = { en = "Sign out", it = "Esci", ja = "サインアウト" }
+</code></pre>
+<p>The codes are the ones in <code>crates/omikuji/i18n</code>. <code>en</code> is required and shown to anyone whose language is missing.</p>
+<p><code>app_id_prefix</code> is the first half of the app id saved in the library and defaults to <code>id</code>. Set it only when a game was released with a different one.</p>
+<h4 id="options"><a class="header" href="#options">Options</a></h4>
+<p>Each entry under <code>options</code> is a toggle with a <code>label</code> and an optional <code>description</code>. It can bring <code>args</code>, <code>env</code> and a <code>companion</code>.</p>
+<ul>
+<li><code>default = true</code> turns it on for new installs.</li>
+<li><code>at_install = false</code> hides it from the install dialog.</li>
+<li><code>required = true</code> keeps it always on and hides it everywhere.</li>
+</ul>
+<h4 id="actions"><a class="header" href="#actions">Actions</a></h4>
+<p>Each entry under <code>actions</code> is a button in the <strong>Manage</strong> submenu of the game. It has a <code>label</code> and the <code>companion</code> to run. <code>color</code> can be <code>text</code>, <code>accent</code>, <code>secondary</code> or <code>error</code> and defaults to <code>text</code>. Omikuji downloads the companion and runs it with its <code>args</code>. <code>when</code> and <code>delay</code> do nothing here. <code>${game_args}</code> in <code>args</code> becomes the arguments the game would get on a normal launch.</p>
+<p>Windows programs run in the game’s prefix with its runner. Anything else runs directly on the system.</p>
+<p>A companion can show a message by printing a line that starts with <code>omikuji:</code></p>
+<pre><code>omikuji: Signed out
+</code></pre>
+<p>Omikuji shows the last one when the companion closes. An exit code other than 0 turns it into an error. Without a message only a failure is shown. All the output ends up in Omikuji’s log so don’t print anything private.</p>
+<p>The buttons are disabled while the game or another action is running.</p>
+<h2 id="a-minimal-module"><a class="header" href="#a-minimal-module">A minimal module</a></h2>
+<p>A module is one more crate in the <code>modules/</code> workspace, listed in its <code>members</code>:</p>
+<pre><code class="language-toml">[package]
+name = "mypublisher"
+version = "0.1.0"
+license = "GPL-3.0-or-later"
+edition = "2024"
+
+[lib]
+crate-type = ["cdylib"]
+
+[dependencies]
+kit.workspace = true
+omikuji-module.workspace = true
+serde.workspace = true
+</code></pre>
+<p>This one installs a game from a made-up api that lists every file of the latest version with its size and md5:</p>
+<pre class="playground"><code class="language-rust"><span class="boring">#![allow(unused)]
+</span><span class="boring">fn main() {
+</span>use kit::version::dotversion;
+use omikuji_module::anyhow::Result;
+use omikuji_module::http::Request;
+use omikuji_module::plan::{File, Hash, Job, Plan, Source};
+use omikuji_module::{Game, GameModule, InstallSize, Update, export};
+use serde::Deserialize;
+
+struct MyPublisher;
+
+export!(MyPublisher);
+
+#[derive(Deserialize)]
+struct Config {
+    api: String,
+    game_id: String,
+}
+
+#[derive(Deserialize)]
+struct Release {
+    version: String,
+    cdn: String,
+    files: Vec&lt;ReleaseFile&gt;,
+}
+
+#[derive(Deserialize)]
+struct ReleaseFile {
+    path: String,
+    size: u64,
+    md5: String,
+}
+
+impl Release {
+    fn latest(game: &amp;Game) -&gt; Result&lt;Self&gt; {
+        let config: Config = game.config()?;
+        Request::get(format!("{}/release", config.api))
+            .query("game", &amp;config.game_id)
+            .send()?
+            .check()?
+            .json()
+    }
+
+    fn size(&amp;self) -&gt; u64 {
+        self.files.iter().map(|file| file.size).sum()
+    }
+}
+
+impl GameModule for MyPublisher {
+    fn install_size(game: &amp;Game, _packs: &amp;[String]) -&gt; Result&lt;InstallSize&gt; {
+        let size = Release::latest(game)?.size();
+        Ok(InstallSize {
+            download_bytes: size,
+            install_bytes: size,
+        })
+    }
+
+    fn check_for_update(game: &amp;Game, installed: &amp;str) -&gt; Result&lt;Option&lt;Update&gt;&gt; {
+        let release = Release::latest(game)?;
+        Ok((release.version != installed).then(|| Update {
+            download_bytes: release.size(),
+            version: release.version,
+            can_diff: false,
+            delta_supported: false,
+            pre_download: false,
+        }))
+    }
+
+    fn plan(game: &amp;Game, _job: &amp;Job, _round: u32) -&gt; Result&lt;Option&lt;Plan&gt;&gt; {
+        let release = Release::latest(game)?;
+        let mut plan = Plan {
+            version: release.version,
+            ..Plan::default()
+        };
+        let source = plan.source(Source::https(release.cdn));
+        for file in &amp;release.files {
+            let hash = Hash::md5(&amp;file.md5);
+            plan.files
+                .push(File::whole(&amp;file.path, file.size, hash, source, &amp;file.path));
+        }
+        Ok(Some(plan))
+    }
+
+    fn installed_version(_game: &amp;Game) -&gt; Result&lt;Option&lt;String&gt;&gt; {
+        dotversion()
+    }
+}
+<span class="boring">}</span></code></pre>
+<p><code>install_size</code>, <code>check_for_update</code> and <code>installed_version</code> are the only methods without a default. <code>plan</code> has a default too but it refuses every job. Everything else stays at its default: no packs and no import or repair.</p>
+<p>The plan lists one <code>Source</code> with the cdn as base url and every file name is appended to it. <code>File::whole</code> splits files bigger than 16 MiB into ranged chunks that download in parallel. Files already in the game folder at the right size are skipped. Set <code>verify</code> on the plan when a file can change without changing size.</p>
+<h2 id="how-a-job-runs"><a class="header" href="#how-a-job-runs">How a job runs</a></h2>
+<p>Most questions come from the UI. The install dialog asks <code>install_size</code>, <code>packs</code> and <code>pack_sizes</code>. The update check asks <code>check_for_update</code> with the installed version Omikuji has stored. Importing a folder asks <code>owns_install</code> for every edition and then <code>installed_version</code>. The showcase interface asks <code>background</code> and <code>news</code> when a game is selected and keeps the answers for half an hour. Refreshing the pull history asks <code>pulls_history</code> and adds the new pulls to the ones saved for that account.</p>
+<p>Installs, updates, repairs, imports and pack downloads all go through <code>plan</code>. Omikuji runs the plan in a fixed order:</p>
+<ol>
+<li>archives</li>
+<li>patches</li>
+<li>builds</li>
+<li>files</li>
+<li>moves, then deletes, then writes</li>
+</ol>
+<p>Then it stores <code>plan.version</code> as the installed version.</p>
+<h3 id="rounds"><a class="header" href="#rounds">Rounds</a></h3>
+<p>Some updates can’t be planned in one go, like a bundle that has to be extracted before its contents say what to patch. A plan with <code>again</code> set gets applied and then <code>plan</code> is asked again with <code>round</code> one higher. The next plan can read what the last one left in the game folder. A job that still wants more after 8 rounds fails.</p>
+<h3 id="unpack-and-build"><a class="header" href="#unpack-and-build">Unpack and build</a></h3>
+<p>Two hooks let a module do the work itself when the files can’t just be downloaded.</p>
+<p>A source with <code>Unpack::Module</code> sends every chunk it downloads to <code>unpack</code> and the module returns the real bytes. It’s meant for custom compression or encryption. The result has to be exactly the chunk’s <code>size</code>.</p>
+<p>A <code>Build</code> makes files out of other files, like a publisher’s own diff format. Omikuji downloads its <code>fetch</code> files, opens them together with its <code>originals</code> from the game folder and calls <code>build</code> with the build’s id. The module reads inputs through <code>Files</code> and writes every output in full. <code>Input::zstd</code> decompresses on the host where it runs a lot faster than in wasm. Omikuji checks each output’s hash afterwards. If a build fails, its outputs get downloaded through their own chunks instead.</p>
+<h3 id="pre-downloads"><a class="header" href="#pre-downloads">Pre-downloads</a></h3>
+<p>An update with <code>pre_download</code> on only downloads. Patches, files, build inputs and archive parts go into an update folder next to the game. The real update picks them up from there once the version is out. The module plans both the same way: only the <code>pre_download</code> flag in the <code>Job::Update</code> differs.</p>
+<h2 id="testing-locally"><a class="header" href="#testing-locally">Testing locally</a></h2>
+<p>Modules build for <code>wasm32-unknown-unknown</code> and need the target installed:</p>
+<pre><code class="language-sh">rustup target add wasm32-unknown-unknown
+</code></pre>
+<p><code>scripts/serve-assets.sh</code> in omikuji-assets builds every module and serves the repo on <code>127.0.0.1:8377</code>. It works with any installed Omikuji.</p>
+<p>Modules build against the contract pinned in <code>modules/Cargo.toml</code>. To use a local one pass the path of the omikuji repo:</p>
+<pre><code class="language-sh">scripts/serve-assets.sh ../omikuji
+</code></pre>
+<p>While it runs <code>fetch_url</code> under <code>[assets]</code> in <code>settings.toml</code> points at the local copy. Stopping it with Ctrl+C puts the old value back. Restart Omikuji after both.</p>
+<p>The script copies everything when it starts. After changing a manifest restart the script and then Omikuji.</p>
+<p>Module code has a faster loop. Omikuji loads <code>modules/&lt;name&gt;.wasm</code> from its gachas folder (<code>~/.local/share/omikuji/gachas</code> by default) and reloads it whenever the file changes. Copying a new build there is enough for the next question to use it:</p>
+<pre><code class="language-sh">cd modules
+cargo build --release --target wasm32-unknown-unknown
+cp target/wasm32-unknown-unknown/release/mypublisher.wasm ~/.local/share/omikuji/gachas/modules/
+</code></pre>
+<h2 id="limits"><a class="header" href="#limits">Limits</a></h2>
+<ul>
+<li>256 MB of memory.</li>
+<li>30 seconds of work between two host calls. Every fetch, read or write starts the count again.</li>
+<li><code>https</code> only for requests and plan sources. A request times out after 60 seconds and a response over 64 MiB fails.</li>
+<li>The game folder is read-only and nothing outside it can be read. A single read is capped at 64 MiB.</li>
+<li>A build can’t write more than its outputs’ planned sizes.</li>
+<li>A module built against a different <code>API_VERSION</code> is refused.</li>
+<li>There is no fallback. Every question to a missing or broken module fails with an error.</li>
+</ul>
+<div style="break-before: page; page-break-before: always;"></div>
+<h1 id="translations"><a class="header" href="#translations">Translations</a></h1>
+<p>omikuji’s UI strings are wrapped in Qt’s <code>qsTr()</code>. A <code>QTranslator</code> loads a compiled <code>.qm</code> at startup and resolves them; an unwrapped or untranslated string falls back to its English source. Translations live in <code>crates/omikuji/i18n/</code>, one <code>.ts</code> per language. <code>build.rs</code> compiles each <code>.ts</code> to a <code>.qm</code> and embeds it, so only the <code>.ts</code> is committed. Languages under 70% translated are skipped. The scope is the QML UI: the CLI and the Rust backend stay in English (aint doing allat).</p>
+<p><code>omikuji_en.ts</code> is the English source catalog. It is the template new languages are created from, and it is not compiled or shipped.</p>
+<h2 id="weblate"><a class="header" href="#weblate">Weblate</a></h2>
+<p>Translations are hosted on <a href="https://hosted.weblate.org/projects/omikuji/omikuji/">Weblate</a>. Pick a language or start a new one, translate in the browser, and Weblate opens a pull request against <code>master</code>. No local setup, no Qt tools.</p>
+<h2 id="prerequisites"><a class="header" href="#prerequisites">Prerequisites</a></h2>
+<p>For working on the catalogs locally: the Qt Linguist tools, <code>lupdate</code> and <code>lrelease</code>. On Arch they ship in <code>qt6-tools</code> (as <code>lupdate6</code> / <code>lrelease6</code>), idk other distros. <code>scripts/update-translations.sh</code> accepts either the suffixed or the plain name. Without them the build still works and ships English only.</p>
+<h2 id="adding-a-language-locally"><a class="header" href="#adding-a-language-locally">Adding a language locally</a></h2>
+<p>As an example, for Italian (<code>it</code>):</p>
+<ol>
+<li>
+<p><code>./scripts/update-translations.sh it</code> harvests every <code>qsTr</code>/<code>tr</code> string into <code>crates/omikuji/i18n/omikuji_it.ts</code>. The file name carries the locale code Qt expects (<code>omikuji_it.ts</code>, <code>omikuji_pt_BR.ts</code>, <code>omikuji_ja.ts</code>).</p>
+</li>
+<li>
+<p>Translate <code>omikuji_it.ts</code>, in either any text editor, by filling the <code>&lt;translation&gt;</code> elements, or <code>QtLinguistic</code> if you’re sane.</p>
+</li>
+<li>
+<p>Build. The language appears in the picker at Settings &gt; Interface under its own native name.</p>
+</li>
+<li>
+<p>Commit <code>omikuji_it.ts</code>.</p>
+</li>
+</ol>
+<h2 id="updating-a-language"><a class="header" href="#updating-a-language">Updating a language</a></h2>
+<p>After UI strings change, refresh the catalogs:</p>
+<p><code>./scripts/update-translations.sh</code> with no arguments re-harvests every language already in <code>i18n/</code>. New strings land in the <code>.ts</code> marked unfinished. Commit the updated <code>.ts</code>.</p>
+<p>Weblate picks the new strings up on its next pull and marks them for translation. Changed source strings mark the existing translation as needing update.</p>
+<h2 id="wrapping-a-new-ui-string"><a class="header" href="#wrapping-a-new-ui-string">Wrapping a new UI string</a></h2>
+<p>Any user-visible literal in a <code>.qml</code> file goes through <code>qsTr</code>:</p>
+<pre><code class="language-qml">text: qsTr("Play")
+</code></pre>
+<p>Text combined with data uses placeholders, not concatenation, because word order differs between languages:</p>
+<pre><code class="language-qml">text: qsTr("%1 left").arg(formatEta(secs))
+text: qsTr("%n game(s)", "", count)
+</code></pre>
+<p><code>%n</code> picks the plural form for the count.</p>
+<p>Left unwrapped: icon names (<code>name:</code>, <code>icon:</code>), color tokens, runner and kind values (<code>"wine"</code>, <code>"native"</code>, <code>"steam"</code>), any literal used in a comparison, config keys, paths, and bare brand names (Steam, Epic Games, GOG, Proton, DXVK). A brand inside a sentence stays literal while the sentence is wrapped, as in <code>qsTr("Run with Omikuji")</code>.</p>
+
+                    </main>
+
+                    <nav class="nav-wrapper" aria-label="Page navigation">
+                        <!-- Mobile navigation buttons -->
+
+
+                        <div style="clear: both"></div>
+                    </nav>
+                </div>
+            </div>
+
+            <nav class="nav-wide-wrapper" aria-label="Page navigation">
+
+            </nav>
+
+        </div>
+
+        <template id=fa-eye><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M288 32c-80.8 0-145.5 36.8-192.6 80.6C48.6 156 17.3 208 2.5 243.7c-3.3 7.9-3.3 16.7 0 24.6C17.3 304 48.6 356 95.4 399.4C142.5 443.2 207.2 480 288 480s145.5-36.8 192.6-80.6c46.8-43.5 78.1-95.4 93-131.1c3.3-7.9 3.3-16.7 0-24.6c-14.9-35.7-46.2-87.7-93-131.1C433.5 68.8 368.8 32 288 32zM432 256c0 79.5-64.5 144-144 144s-144-64.5-144-144s64.5-144 144-144s144 64.5 144 144zM288 192c0 35.3-28.7 64-64 64c-11.5 0-22.3-3-31.6-8.4c-.2 2.8-.4 5.5-.4 8.4c0 53 43 96 96 96s96-43 96-96s-43-96-96-96c-2.8 0-5.6 .1-8.4 .4c5.3 9.3 8.4 20.1 8.4 31.6z"/></svg></span></template>
+        <template id=fa-eye-slash><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M38.8 5.1C28.4-3.1 13.3-1.2 5.1 9.2S-1.2 34.7 9.2 42.9l592 464c10.4 8.2 25.5 6.3 33.7-4.1s6.3-25.5-4.1-33.7L525.6 386.7c39.6-40.6 66.4-86.1 79.9-118.4c3.3-7.9 3.3-16.7 0-24.6c-14.9-35.7-46.2-87.7-93-131.1C465.5 68.8 400.8 32 320 32c-68.2 0-125 26.3-169.3 60.8L38.8 5.1zM223.1 149.5C248.6 126.2 282.7 112 320 112c79.5 0 144 64.5 144 144c0 24.9-6.3 48.3-17.4 68.7L408 294.5c5.2-11.8 8-24.8 8-38.5c0-53-43-96-96-96c-2.8 0-5.6 .1-8.4 .4c5.3 9.3 8.4 20.1 8.4 31.6c0 10.2-2.4 19.8-6.6 28.3l-90.3-70.8zm223.1 298L373 389.9c-16.4 6.5-34.3 10.1-53 10.1c-79.5 0-144-64.5-144-144c0-6.9 .5-13.6 1.4-20.2L83.1 161.5C60.3 191.2 44 220.8 34.5 243.7c-3.3 7.9-3.3 16.7 0 24.6c14.9 35.7 46.2 87.7 93 131.1C174.5 443.2 239.2 480 320 480c47.8 0 89.9-12.9 126.2-32.5z"/></svg></span></template>
+        <template id=fa-copy><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M502.6 70.63l-61.25-61.25C435.4 3.371 427.2 0 418.7 0H255.1c-35.35 0-64 28.66-64 64l.0195 256C192 355.4 220.7 384 256 384h192c35.2 0 64-28.8 64-64V93.25C512 84.77 508.6 76.63 502.6 70.63zM464 320c0 8.836-7.164 16-16 16H255.1c-8.838 0-16-7.164-16-16L239.1 64.13c0-8.836 7.164-16 16-16h128L384 96c0 17.67 14.33 32 32 32h47.1V320zM272 448c0 8.836-7.164 16-16 16H63.1c-8.838 0-16-7.164-16-16L47.98 192.1c0-8.836 7.164-16 16-16H160V128H63.99c-35.35 0-64 28.65-64 64l.0098 256C.002 483.3 28.66 512 64 512h192c35.2 0 64-28.8 64-64v-32h-47.1L272 448z"/></svg></span></template>
+        <template id=fa-play><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 384 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M73 39c-14.8-9.1-33.4-9.4-48.5-.9S0 62.6 0 80V432c0 17.4 9.4 33.4 24.5 41.9s33.7 8.1 48.5-.9L361 297c14.3-8.7 23-24.2 23-41s-8.7-32.2-23-41L73 39z"/></svg></span></template>
+        <template id=fa-clock-rotate-left><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M75 75L41 41C25.9 25.9 0 36.6 0 57.9V168c0 13.3 10.7 24 24 24H134.1c21.4 0 32.1-25.9 17-41l-30.8-30.8C155 85.5 203 64 256 64c106 0 192 86 192 192s-86 192-192 192c-40.8 0-78.6-12.7-109.7-34.4c-14.5-10.1-34.4-6.6-44.6 7.9s-6.6 34.4 7.9 44.6C151.2 495 201.7 512 256 512c141.4 0 256-114.6 256-256S397.4 0 256 0C185.3 0 121.3 28.7 75 75zm181 53c-13.3 0-24 10.7-24 24V256c0 6.4 2.5 12.5 7 17l72 72c9.4 9.4 24.6 9.4 33.9 0s9.4-24.6 0-33.9l-65-65V152c0-13.3-10.7-24-24-24z"/></svg></span></template>
+
+
+
+        <script>
+            window.playground_copyable = true;
+        </script>
+
+
+        <script src="elasticlunr-ef4e11c1.min.js"></script>
+        <script src="mark-09e88c2c.min.js"></script>
+        <script src="searcher-09f2665d.js"></script>
+
+        <script src="clipboard-1626706a.min.js"></script>
+        <script src="highlight-abc7f01d.js"></script>
+        <script src="book-609e4cb8.js"></script>
+
+        <!-- Custom JS scripts -->
+
+        <script>
+        window.addEventListener('load', function() {
+            window.setTimeout(window.print, 100);
+        });
+        </script>
+
+
+    </div>
+    </body>
+</html>
